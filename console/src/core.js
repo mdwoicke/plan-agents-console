@@ -153,6 +153,7 @@
     { sep: true },
     { group: 'Administer' },
     { id: 'agents', n: 'A', label: 'Agents' },
+    { id: 'guides', n: 'G', label: 'User guides', count: function () { return ((Con.seed.guides || {}).items || []).length; } },
     { id: 'teams', n: 'W', label: 'Workstreams' },
     { id: 'readiness', n: 'R', label: 'Readiness', count: function () { return Con.state.decisions.filter(function (d) { return d.state === 'open'; }).length; } },
     { id: 'log', n: 'L', label: 'Run log', count: function () { return Con.state.runs.length; } },

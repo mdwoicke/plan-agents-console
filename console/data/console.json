@@ -1586,5 +1586,1459 @@
    }
   ],
   "sample": true
+ },
+ "guides": {
+  "fileBase": "../../agents/",
+  "httpBase": "/agents/",
+  "where": "agents folder of this project",
+  "items": [
+   {
+    "id": "AGT-04",
+    "folder": "project-plan-alerts",
+    "files": [
+     {
+      "file": "project-plan-alerts-user-guide.pdf",
+      "what": "The user guide, laid out for printing."
+     },
+     {
+      "file": "project-plan-alerts-user-guide.md",
+      "what": "The user guide as plain text."
+     },
+     {
+      "file": "kit/agent-setup.md",
+      "what": "The setup sheet for the agent in Copilot, with the switches to turn on and the tests to run."
+     },
+     {
+      "file": "kit/agent-instructions.md",
+      "what": "The agent's instructions, including the settings for the folder, roster, workstreams, people copied and send folder."
+     },
+     {
+      "file": "kit/email-flow-setup.md",
+      "what": "How to build and test the optional Power Automate flow that sends the emails."
+     },
+     {
+      "file": "kit/copilot-studio/copilot-studio-setup.md",
+      "what": "How to set up and test the separate Copilot Studio version, which drafts and sends emails after you approve them."
+     },
+     {
+      "file": "kit/copilot-studio/agent-instructions-studio.md",
+      "what": "The instructions for the Copilot Studio version, including its test mode setting."
+     },
+     {
+      "file": "kit/copilot-build-prompt.md",
+      "what": "Prompts that have Copilot build the agent and the flow for you."
+     },
+     {
+      "file": "kit/copilot-build-prompt-1-agent.txt",
+      "what": "Build prompt 1: the agent."
+     },
+     {
+      "file": "kit/copilot-build-prompt-2-flow.txt",
+      "what": "Build prompt 2: the email flow."
+     },
+     {
+      "file": "kit/copilot-studio/copilot-studio-build-prompt.txt",
+      "what": "Build prompt for Copilot Studio."
+     },
+     {
+      "file": "kit/copilot-studio/copilot-studio-build-steps-illustrated.html",
+      "what": "The Copilot Studio steps with pictures."
+     }
+    ],
+    "guide": {
+     "id": "AGT-04",
+     "name": "Project Plan Alerts",
+     "tagline": "It turns the latest Excel export of your project plan into a daily list of overdue and in-progress tasks, with a message ready to send to each workstream.",
+     "audience": "Project managers and the project management team who chase task owners for plan updates.",
+     "summary": [
+      "You give the agent the latest Excel export of the project plan. It checks every row and finds the tasks that are overdue and the tasks that are in progress, sorted by workstream.",
+      "You get back four files: an Excel workbook, a messages page you can copy from, a send list file and a Word summary for the project management team. Each workstream gets one message that asks its members for an update.",
+      "The agent prepares the messages. It does not send them. You send them by hand, or you save the send list file in the send folder if your organisation has set up the email flow.",
+      "A project manager must review the pack before any message goes out."
+     ],
+     "useWhen": [
+      "You want today's overdue and in-progress tasks, grouped by workstream.",
+      "You need to ask task owners for an update and want the wording ready to send.",
+      "You want alerts for one workstream only.",
+      "You want to see what was overdue or in progress as of another date.",
+      "You want a short Word summary of plan status for the project management team.",
+      "You want to find plan rows with a blank date, a blank percent or no owner."
+     ],
+     "notFor": [
+      "It does not send email or post to Teams.",
+      "It does not run on a schedule. A person starts it each time.",
+      "It does not read replies.",
+      "It does not change the project plan. You make corrections in the plan yourself.",
+      "It does not prepare anything without a plan export."
+     ],
+     "before": [
+      {
+       "need": "Access to the agent",
+       "detail": "Your administrator sets up the agent and shares it with you in Copilot."
+      },
+      {
+       "need": "File reading switched on",
+       "detail": "Your administrator must turn on Code interpreter for the agent. It needs this to read the export and build the files."
+      },
+      {
+       "need": "SharePoint and OneDrive switched on",
+       "detail": "Your administrator must turn this on so that the agent can open the Project Plan folder and look for a missing roster."
+      },
+      {
+       "need": "A fresh plan export",
+       "detail": "Export the whole plan to Excel, not a filtered view, and save it in the Project Plan folder. Keep the section rows so that the agent can tell which workstream each task belongs to."
+      },
+      {
+       "need": "A roster",
+       "detail": "Keep a sheet with a Name column and an Email column in the same folder, plus the project management addresses to copy. Without it, messages list people by name with no addresses."
+      },
+      {
+       "need": "The right workstreams in the settings",
+       "detail": "The agent's settings list the workstreams and the plan sections that belong to each. Ask your administrator to update them when the project changes."
+      }
+     ],
+     "inputs": [
+      {
+       "name": "Project plan export",
+       "what": "The export of the project plan, with task, start date, end date, percent complete and owner.",
+       "formats": "Excel (.xlsx) or CSV",
+       "required": "Required",
+       "tips": "Give a folder link or attach the file. In a folder, the agent uses the most recently saved export and ignores files whose names start with plan-alerts."
+      },
+      {
+       "name": "Team roster",
+       "what": "The email address for each name in the plan, and the project management addresses to copy.",
+       "formats": "Excel (.xlsx) or CSV",
+       "required": "Optional",
+       "tips": "Spell each name the same way as the plan does, so that the agent can match it."
+      },
+      {
+       "name": "Message example",
+       "what": "A reminder message that people already respond to. The agent uses it for the wording.",
+       "formats": "Word, PDF, Outlook message (.msg) or text",
+       "required": "Optional",
+       "tips": "Without one, the agent uses its standard wording."
+      }
+     ],
+     "steps": [
+      {
+       "title": "Save today's plan export",
+       "detail": "Export the whole plan to Excel and save it in the Project Plan folder, next to the roster.",
+       "type": ""
+      },
+      {
+       "title": "Ask for today's alerts",
+       "detail": "Open the agent in Copilot, choose Run today's alerts and add your folder link. If a default folder has been set up for the agent, you do not need to give a link.",
+       "type": "Run today's plan alerts from the latest export in this folder: <paste the folder link or path>"
+      },
+      {
+       "title": "Answer the agent's questions",
+       "detail": "The agent says which export it used and when it was saved. It asks you if the export was saved before today, if two exports were saved today, or if a column or workstream cannot be found. It asks once for anything missing, such as the roster. You can add the file, attach it, or tell the agent to go on without it.",
+       "type": "Continue without"
+      },
+      {
+       "title": "Check the set-up it states",
+       "detail": "The agent states the run date, the sheet, the columns it used and how it found each workstream. It goes straight on unless something is unclear, so read these lines and correct anything that is wrong.",
+       "type": ""
+      },
+      {
+       "title": "Download the four files",
+       "detail": "The reply has a download link for each file. It also gives the overdue and in-progress counts for each workstream, the number of rows on the exceptions list and anyone with no email address. It ends by saying that nothing has been sent.",
+       "type": ""
+      },
+      {
+       "title": "Check the Exceptions sheet",
+       "detail": "Open the workbook and read the Exceptions sheet first. If something is wrong in the plan, fix it in the plan, export it again and run the agent again.",
+       "type": ""
+      },
+      {
+       "title": "Send the messages yourself",
+       "detail": "Open the messages file in a browser. For each workstream, copy from the greeting to the sign-off into a new email, add the subject and recipients shown above it, and send. If your organisation has set up the email flow, save the send list file in the send folder instead. Use one way or the other, not both.",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "file": "plan-alerts-<date>.xlsx",
+       "format": "Excel",
+       "purpose": "The full list of flagged tasks, the messages and the rows to check.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The export used, when it was saved, the run date, the number of overdue and in-progress tasks, the messages to send, the rows to check and the rules as applied."
+        },
+        {
+         "name": "One sheet per workstream, named after it",
+         "shows": "The flagged tasks with Bucket, Row, Task, Section, Owner, Start, End, Complete and Due. Overdue tasks come first, with the longest overdue at the top."
+        },
+        {
+         "name": "Send list",
+         "shows": "One row per workstream: whether a message is needed, the addresses and names, who has no address, who is copied, the subject, the counts, the message and the short chat message."
+        },
+        {
+         "name": "Exceptions",
+         "shows": "Rows that could not be checked cleanly, with Row, Task or section, Workstream, Owner and What to check. It also lists any workstream section that was not found in the plan."
+        },
+        {
+         "name": "Other sections",
+         "shows": "Plan sections with overdue or in-progress tasks that belong to no workstream in this run, with counts. This sheet appears only when there are any."
+        }
+       ]
+      },
+      {
+       "file": "plan-alerts-<date>-messages.html",
+       "format": "HTML",
+       "purpose": "One message per workstream, ready to copy into an email.",
+       "parts": [
+        {
+         "name": "Subject, To, To, by name and Cc",
+         "shows": "The details to put in the email. A No address for line appears when some people have no known address."
+        },
+        {
+         "name": "Overdue",
+         "shows": "A table with Row, Task, Owner, End, Complete and Due, and a request for an update today and any blocker."
+        },
+        {
+         "name": "In progress",
+         "shows": "The same columns, and a request for the new percent complete and any risk to the end date."
+        },
+        {
+         "name": "Short version for a Teams chat",
+         "shows": "A few lines with the counts and the overdue row numbers. You post it yourself."
+        }
+       ]
+      },
+      {
+       "file": "plan-alerts-<date>-send-list.json",
+       "format": "Text",
+       "purpose": "The same messages in the form the email flow reads. It is not meant for people to read.",
+       "parts": []
+      },
+      {
+       "file": "plan-alerts-<date>-summary.docx",
+       "format": "Word",
+       "purpose": "A summary to share with the project management team.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The totals, and a table of overdue tasks, in-progress tasks, people and people with no address for each workstream."
+        },
+        {
+         "name": "One section per workstream, named after it",
+         "shows": "The people in the workstream, then its overdue and in-progress tasks. It shows the first 25 of each."
+        },
+        {
+         "name": "Rows to check in the plan",
+         "shows": "The rows that could not be checked cleanly and how each was treated. It shows the first 40, and appears only when there are any."
+        },
+        {
+         "name": "Sections outside the listed workstreams",
+         "shows": "Sections with flagged tasks for which no message was prepared. It appears only when there are any."
+        }
+       ]
+      }
+     ],
+     "reading": [
+      {
+       "title": "Start with the Summary sheet",
+       "detail": "Check that the plan export, the saved date and the As of date are the ones you expect. If any of them is wrong, do not use the pack."
+      },
+      {
+       "title": "Read the Exceptions next",
+       "detail": "Each row says what to check and how the agent treated it. For example, a blank percent is treated as 0%, and a task with no owner is put to the whole workstream. Decide whether the plan needs fixing before you send."
+      },
+      {
+       "title": "What Overdue means",
+       "detail": "The task is under 100% complete and its end date is before the run date. A task due on the run date is not overdue and shows as Due today."
+      },
+      {
+       "title": "What In progress means",
+       "detail": "The task is under 100% complete, its start date is on or before the run date, and it is not overdue. A task at 0% is listed too if its start date has arrived."
+      },
+      {
+       "title": "Look for people with no address",
+       "detail": "In the Send list sheet, read the No address for column. These people will not get the message unless you add their address."
+      },
+      {
+       "title": "Check the Send column",
+       "detail": "Yes means the workstream has flagged tasks and needs a message. No message needed means it has none."
+      },
+      {
+       "title": "Check for sections left out",
+       "detail": "The Other sections sheet lists parts of the plan that no workstream covers. No message is prepared for them, so decide who should chase those tasks."
+      },
+      {
+       "title": "Be wary of a workstream with nothing",
+       "detail": "If a workstream has no tasks and no people, its section name probably does not match the plan. Look for it on the Exceptions sheet."
+      }
+     ],
+     "rules": [
+      {
+       "rule": "Nothing is sent",
+       "detail": "The agent never sends an email or posts to Teams. If you ask it to send, it says it cannot and points you to the messages file."
+      },
+      {
+       "rule": "Every row is checked",
+       "detail": "The two alert rules are applied to every row of the export. A row that cannot be checked cleanly is never dropped without a note. It goes on the exceptions list."
+      },
+      {
+       "rule": "Each task is listed once",
+       "detail": "A task that meets both rules is listed as overdue only. Overdue tasks come first."
+      },
+      {
+       "rule": "Only tasks are listed",
+       "detail": "Summary rows with tasks beneath them are not listed. A person named on a workstream's summary row still receives its message."
+      },
+      {
+       "rule": "One message per workstream",
+       "detail": "Everyone named on any task in a workstream is listed on that workstream's message."
+      },
+      {
+       "rule": "Row numbers are always shown",
+       "detail": "Every task line has its row number, and the message asks people to quote it when they reply."
+      },
+      {
+       "rule": "No guessed addresses",
+       "detail": "The agent never guesses an email address or builds one from a name."
+      },
+      {
+       "rule": "Nothing is invented",
+       "detail": "Task names, owners and dates are copied exactly as the export has them. The agent never makes up a task, date, percentage or name."
+      },
+      {
+       "rule": "It asks before using a file it finds",
+       "detail": "If it finds a likely roster elsewhere in your SharePoint or OneDrive, it tells you the name, location and date and asks before using it."
+      }
+     ],
+     "examples": [
+      {
+       "situation": "You start the day with a fresh export in the folder.",
+       "type": "Run today's plan alerts from the latest export in this folder: <paste the folder link or path>",
+       "result": "The agent names the export and its saved date, states the run date and columns, and returns the four files with counts by workstream."
+      },
+      {
+       "situation": "You have the export on your computer, or the agent cannot load it from the folder.",
+       "type": "Run plan alerts from the plan export I have attached.",
+       "result": "You get the same four files, built from the attached export."
+      },
+      {
+       "situation": "You only need to chase one team.",
+       "type": "Run plan alerts for Configuration only, from the latest export in this folder: <paste the folder link or path>",
+       "result": "The four files cover that workstream only."
+      },
+      {
+       "situation": "You want the position as of a different date.",
+       "type": "Run plan alerts as of 16 December 2026 from the latest export in this folder: <paste the folder link or path>",
+       "result": "The rules are applied to the latest export as of that date, and the date appears in the file names."
+      },
+      {
+       "situation": "You are new to the agent.",
+       "type": "What do you need to run the project plan alerts?",
+       "result": "The agent tells you what it needs, such as the plan export and the roster."
+      }
+     ],
+     "options": [
+      {
+       "name": "One workstream only",
+       "detail": "The agent runs only the workstream you name.",
+       "type": "Run plan alerts for <workstream> only, from the latest export in this folder: <paste the folder link or path>"
+      },
+      {
+       "name": "Another run date",
+       "detail": "The agent uses today's date unless you give another one.",
+       "type": "Run plan alerts as of <date> from the latest export in this folder: <paste the folder link or path>"
+      },
+      {
+       "name": "Other workstreams or sections",
+       "detail": "You can name different workstreams or plan sections in your request. The agent uses them for that run only.",
+       "type": "Run today's plan alerts. For this run, use these workstreams and plan sections: <list them>"
+      },
+      {
+       "name": "Your own message wording",
+       "detail": "Attach a reminder message your team already responds to, and the agent uses it for the wording. The messages still ask for the same updates.",
+       "type": "Run plan alerts from the attached export, and use the attached reminder message for the wording."
+      },
+      {
+       "name": "Questions about the results",
+       "detail": "After a run, you can ask about the results. The agent answers from the files it built.",
+       "type": "Which tasks in Configuration are overdue?"
+      },
+      {
+       "name": "Email flow",
+       "detail": "This is a separate Power Automate flow that your organisation may set up. When you save the send list file in the send folder, the flow sends one email per workstream. It skips a workstream with no flagged tasks or with no known address. Saving the file is what sends the emails, so review the pack first.",
+       "type": ""
+      },
+      {
+       "name": "Copilot Studio version",
+       "detail": "This is a separate version of the agent that can send. A person still starts it, and it does not run on a schedule. It builds the same pack, then asks before it puts each message in your Outlook as a draft, and asks again before it sends the drafts from your mailbox. It starts in test mode, where every email goes only to you. Do not use it together with the email flow, or people will receive each alert twice.",
+       "type": "Prepare the emails as drafts"
+      }
+     ],
+     "trouble": [
+      {
+       "problem": "The agent asks for a folder or an export and produces nothing.",
+       "cause": "You gave no folder or file, and no default folder is set or it could not be opened.",
+       "fix": "Paste the folder link or attach the export."
+      },
+      {
+       "problem": "The agent can see the export but cannot load it.",
+       "cause": "The file could not be loaded from the folder.",
+       "fix": "Attach the export in the chat."
+      },
+      {
+       "problem": "The agent says the export was saved before today.",
+       "cause": "No new export has been saved in the folder.",
+       "fix": "Save a new export and ask again, or tell the agent to go on with the older one."
+      },
+      {
+       "problem": "The agent says a column cannot be found.",
+       "cause": "The headings in the export are not ones it recognises.",
+       "fix": "Tell it which heading holds the task, start date, end date, percent complete or owner."
+      },
+      {
+       "problem": "The agent asks who is in each workstream.",
+       "cause": "The export has no section rows and no workstream column.",
+       "fix": "Export the whole plan with its section rows, or list the people in each workstream."
+      },
+      {
+       "problem": "A workstream shows no tasks and no people.",
+       "cause": "Its section name probably does not match the plan.",
+       "fix": "Check the Exceptions sheet and give the agent the section name as the plan spells it."
+      },
+      {
+       "problem": "Messages have names but no email addresses.",
+       "cause": "There is no roster, or some names are not in it.",
+       "fix": "Add the names and addresses to the roster and run again. You can also give the addresses in the chat."
+      },
+      {
+       "problem": "Row numbers do not match the plan.",
+       "cause": "The export was a filtered view. Row numbers count from the first row under the headings of the export.",
+       "fix": "Export the whole plan and run again."
+      },
+      {
+       "problem": "The workbook or the summary comes back as an HTML file.",
+       "cause": "The tool that builds the Excel or Word file was not available.",
+       "fix": "Use the HTML file, which opens in a browser. Tell your administrator if it keeps happening."
+      }
+     ],
+     "limits": [
+      "The agent does not send email, post to Teams, run on a schedule, read replies or change the plan.",
+      "The results are only as good as the export. A plan that is out of date gives alerts that are out of date.",
+      "Row numbers match the plan's own row numbers only when the whole plan is exported.",
+      "The Word summary shows only the first 25 tasks in each list and the first 40 rows to check. The workbook has them all.",
+      "The setup notes say that the email flow has not been built or run in your organisation. It must be tested in test mode before real use.",
+      "The setup notes say that the Copilot Studio version has not been run in Copilot Studio. Its drafts must be compared with the messages file before anyone relies on it, because a long message could be shortened or altered."
+     ],
+     "checklist": [
+      "The export named in the reply is the right one and was saved today.",
+      "The As of date is correct.",
+      "Every workstream you expect is there, with believable counts.",
+      "You have read the Exceptions sheet and fixed what is wrong in the plan.",
+      "You have looked at the Other sections sheet, if there is one.",
+      "You know who has no email address and how you will reach them.",
+      "The recipients and the people copied are right on each message.",
+      "Today's messages have not already been sent by someone else."
+     ],
+     "afterwards": [
+      "Send one message per workstream and copy the project management team, or save the send list file in the send folder if the email flow is set up.",
+      "Share the Word summary with the project management team.",
+      "Replies go to whoever the email came from, and they should quote the row number of each task.",
+      "Update the plan yourself from the replies, because this agent does not read them.",
+      "Export the plan again before the next run, so that the new alerts reflect the updates."
+     ],
+     "setupFile": "kit/agent-setup.md",
+     "adminFiles": [
+      {
+       "file": "kit/agent-setup.md",
+       "for": "The setup sheet for the agent in Copilot, with the switches to turn on and the tests to run."
+      },
+      {
+       "file": "kit/agent-instructions.md",
+       "for": "The agent's instructions, including the settings for the folder, roster, workstreams, people copied and send folder."
+      },
+      {
+       "file": "kit/email-flow-setup.md",
+       "for": "How to build and test the optional Power Automate flow that sends the emails."
+      },
+      {
+       "file": "kit/copilot-studio/copilot-studio-setup.md",
+       "for": "How to set up and test the separate Copilot Studio version, which drafts and sends emails after you approve them."
+      },
+      {
+       "file": "kit/copilot-studio/agent-instructions-studio.md",
+       "for": "The instructions for the Copilot Studio version, including its test mode setting."
+      }
+     ],
+     "glossary": [
+      {
+       "term": "Run date",
+       "meaning": "The date the tasks are checked against. It is today unless you give another date, and the files show it as As of."
+      },
+      {
+       "term": "Workstream",
+       "meaning": "A team or area of the project. Each one is linked to one or more sections of the plan."
+      },
+      {
+       "term": "Bucket",
+       "meaning": "The column that says whether a task is Overdue or In progress."
+      },
+      {
+       "term": "Due",
+       "meaning": "How late a task is, or how many days are left, for example 5 days late, Due today or Due in 6 days."
+      },
+      {
+       "term": "Row",
+       "meaning": "The task's row number, counted from the first row under the headings of the export."
+      },
+      {
+       "term": "Exception",
+       "meaning": "A row that could not be checked cleanly, or a section name that was not found in the plan."
+      },
+      {
+       "term": "Roster",
+       "meaning": "The file that gives the email address for each name in the plan."
+      },
+      {
+       "term": "Send list",
+       "meaning": "The list of messages with their recipients. It is a sheet in the workbook for you to review, and a separate file for the email flow."
+      }
+     ]
+    }
+   },
+   {
+    "id": "AGT-05",
+    "folder": "plan-update-intake",
+    "files": [
+     {
+      "file": "plan-update-intake-user-guide.pdf",
+      "what": "The user guide, laid out for printing."
+     },
+     {
+      "file": "plan-update-intake-user-guide.md",
+      "what": "The user guide as plain text."
+     },
+     {
+      "file": "kit/agent-setup.md",
+      "what": "The setup sheet, with the steps, the switches to turn on and the tests to run."
+     },
+     {
+      "file": "kit/agent-instructions.md",
+      "what": "The text to paste into the agent's Instructions box. Its Settings section says where replies are kept."
+     },
+     {
+      "file": "kit/plan-update-intake-copilot-skill.zip",
+      "what": "The file to upload when setting the agent up in Agent Builder or Copilot Studio."
+     },
+     {
+      "file": "kit/plan-update-intake-app-package.zip",
+      "what": "The whole agent as one package, for an administrator who uploads it that way."
+     }
+    ],
+    "guide": {
+     "id": "AGT-05",
+     "name": "Plan Update Intake",
+     "tagline": "It turns the replies to your daily project plan alerts into one list of proposed plan updates for you to review.",
+     "audience": "Project managers and the project management team who keep the project plan up to date.",
+     "summary": [
+      "Plan Update Intake reads the replies people send back to the daily project plan alerts. For each reply it finds the plan row the sender named and sets out what would change, next to the sender's own words.",
+      "You give it the plan export the alerts were built from, and the replies as saved files or pasted text. If you also give it that day's alert workbook, it lists the alerted tasks that nobody has replied about.",
+      "You get back an Excel workbook with the full lists and a Word summary for the project management team. Anything doubtful is kept apart from the updates that are ready, with the reason beside it.",
+      "The agent does not change the plan. A project manager must review the lists and enter the accepted updates."
+     ],
+     "useWhen": [
+      "It is the end of the day and you want the replies to the plan alerts gathered into one list of proposed updates.",
+      "You have a few replies to paste into the chat and want them matched to the plan rows they name.",
+      "You want to know which alerted tasks have no reply yet, so you can chase the owners.",
+      "You want to see where replies disagree, or where a reply gives a lower percent than the plan shows.",
+      "More replies have come in and you want the day's files built again with them included."
+     ],
+     "notFor": [
+      "It does not change the project plan. You enter the accepted updates yourself.",
+      "It does not read a mailbox, run on a schedule, send email or post to Teams.",
+      "It does not choose a plan row when the sender gave no row number. It lists possible rows and you decide.",
+      "It does not judge whether an update is right. It shows the sender's words and leaves the decision to you."
+     ],
+     "before": [
+      {
+       "need": "The agent in Copilot",
+       "detail": "An administrator sets the agent up and shares it with you. The setup sheet explains how."
+      },
+      {
+       "need": "Two switches turned on",
+       "detail": "The administrator must turn on Code interpreter, which the agent needs to read your files and build the results. SharePoint and OneDrive must also be on, so that it can open your project folder."
+      },
+      {
+       "need": "The right plan export",
+       "detail": "Have the export that the alerts were built from, saved on the same day as the alert workbook. Row numbers only hold for one export."
+      },
+      {
+       "need": "The replies",
+       "detail": "Save each reply as its own file in the Replies folder inside the Project Plan folder, or keep the text ready to paste."
+      },
+      {
+       "need": "The alert workbook",
+       "detail": "Have the workbook for the same day ready if you want to see who has not replied. Its name starts with plan-alerts."
+      }
+     ],
+     "inputs": [
+      {
+       "name": "Project plan export",
+       "what": "The export of the project plan that the day's alerts were built from.",
+       "formats": "Excel (.xlsx) or CSV",
+       "required": "Required",
+       "tips": "It needs columns for the task, start date, end date, percent complete and owner. Do not use a newer export than the one behind the alerts."
+      },
+      {
+       "name": "Replies",
+       "what": "The replies people sent to the alerts, one saved file per reply, or text pasted into the chat.",
+       "formats": "Saved email (.eml), text (.txt), HTML, or pasted text",
+       "required": "Required",
+       "tips": "When you paste, put the sender's name above each reply, and the date and time sent if you have them. Outlook message files (.msg) are not supported, so paste their text."
+      },
+      {
+       "name": "Alert workbook",
+       "what": "The workbook of alerts for the same day, named plan-alerts-<date>.xlsx.",
+       "formats": "Excel (.xlsx)",
+       "required": "Optional",
+       "tips": "Without it you get no list of who has not replied, and no check that a row was in the alert."
+      },
+      {
+       "name": "Team roster",
+       "what": "A sheet with a Name column and an Email column, used to put a name to a sender.",
+       "formats": "Excel (.xlsx) or CSV",
+       "required": "Optional",
+       "tips": "Without it, a reply that carries only an email address shows that address in place of a name."
+      }
+     ],
+     "steps": [
+      {
+       "title": "Gather the day's files",
+       "detail": "Put the plan export, the alert workbook and the roster in your project folder, and save each reply in the Replies folder. You can also attach files or paste replies in the chat.",
+       "type": ""
+      },
+      {
+       "title": "Ask for today's updates",
+       "detail": "Open the agent in Copilot and choose Today's plan updates, or type the request yourself. Put your own folder link in place of the words in angle brackets.",
+       "type": "Prepare today's plan updates from the plan export and the replies in this folder: <paste the folder link or path>"
+      },
+      {
+       "title": "Supply anything that is missing",
+       "detail": "If the export or the replies are missing, the agent asks once for everything it needs and stops. If it can see a file but cannot load it, it asks you to attach the file.",
+       "type": ""
+      },
+      {
+       "title": "Check what it will use",
+       "detail": "The agent states the export and when it was saved, the date it is running for, how many replies it has, and whether it found the alert workbook and the roster. It then carries on unless something is unclear. Tell it if any of this is wrong.",
+       "type": ""
+      },
+      {
+       "title": "Answer its questions",
+       "detail": "It may ask which export to use, what date to run for, or which column heading is meant. It may also ask you to paste a reply it could not read.",
+       "type": ""
+      },
+      {
+       "title": "Download the two files",
+       "detail": "The agent replies with a download link for each file and a short set of counts. It names any reply it could not read and reminds you that the plan has not been changed.",
+       "type": ""
+      },
+      {
+       "title": "Review the lists",
+       "detail": "Open the workbook. Read the Proposed updates tab, decide each line on Check first, and choose the row for each line on Not matched that needs one.",
+       "type": ""
+      },
+      {
+       "title": "Add later replies",
+       "detail": "If more replies arrive, save or paste them and ask the agent to build the files again. Use the new files in place of the earlier ones.",
+       "type": "Add these replies to today's plan updates and rebuild the files: <paste the replies>"
+      }
+     ],
+     "outputs": [
+      {
+       "file": "plan-updates-<date>.xlsx",
+       "format": "Excel",
+       "purpose": "It holds every proposed update, every item that needs a decision and the list of replies read.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The export used and when it was saved, the date the updates are for, the alert workbook used, and the count for each list."
+        },
+        {
+         "name": "Proposed updates",
+         "shows": "One line for each change, confirmation, blocker or comment that raised no check. The columns are Row, Task, Section, Owner, Field, Current, Proposed, From, Received and Their words."
+        },
+        {
+         "name": "Check first",
+         "shows": "Lines a person must decide on. It has the same columns as Proposed updates, plus What to check, which gives the reason."
+        },
+        {
+         "name": "Not matched",
+         "shows": "Reply items that could not be tied to a plan row. The columns are Reply, From, Received, Their words, Why and Possible rows, with up to three rows suggested."
+        },
+        {
+         "name": "No reply",
+         "shows": "Alerted tasks that have no matched reply. The columns are Workstream, Bucket, Row, Task, Owner, End and Complete. This tab appears only when you supply the alert workbook."
+        },
+        {
+         "name": "Replies read",
+         "shows": "Every reply used. The columns are Reply, From, Received, Items recorded, Quoted lines ignored and To look at."
+        }
+       ]
+      },
+      {
+       "file": "plan-updates-<date>-summary.docx",
+       "format": "Word",
+       "purpose": "It is a shorter report of the same results for the project management team.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The main counts, a reminder that the plan has not been changed, and a note on how lines are sorted."
+        },
+        {
+         "name": "Proposed updates",
+         "shows": "The row, task, field, current value, proposed value, sender and their words."
+        },
+        {
+         "name": "Check first",
+         "shows": "The row, task, proposed value, what to check, sender and their words. It appears only when there are lines to check."
+        },
+        {
+         "name": "Not matched to a row",
+         "shows": "The sender, their words, why the item was not matched, and possible rows. It appears only when there are such items."
+        },
+        {
+         "name": "Blockers reported",
+         "shows": "The row, task, blocker and sender. It includes blockers from the Check first list, and appears only when a blocker was matched to a row."
+        },
+        {
+         "name": "No reply yet",
+         "shows": "The number of tasks with no reply in each workstream, then the tasks themselves. It appears only when you supply the alert workbook."
+        }
+       ]
+      }
+     ],
+     "reading": [
+      {
+       "title": "Start with the Summary tab",
+       "detail": "Check that Plan export, Export saved and As of are what you expect, and that Replies read matches the number of replies you gave. As of is the date the updates are for, while Date is the day the file was built."
+      },
+      {
+       "title": "Read the ready lines",
+       "detail": "On Proposed updates, compare Current, Proposed and Their words before you accept a line. If Current and Proposed are the same, the sender confirmed the plan and there is nothing to enter."
+      },
+      {
+       "title": "Look at the Field column",
+       "detail": "Field tells you what the line is about: % complete, Start date, End date, Blocker or Comment. Blockers and comments are there for you to read and have no current value."
+      },
+      {
+       "title": "Decide every Check first line",
+       "detail": "What to check gives the reason, such as a lower percent than the plan shows, a sender who is not an owner, a row that was not in the alert, or replies that disagree. One reply item can fill several lines, and its reason is repeated on each of them."
+      },
+      {
+       "title": "Choose rows for Not matched",
+       "detail": "Read Why, then compare the sender's words with Possible rows. The suggestions come from matching words in task names, so ask the sender if you are not sure."
+      },
+      {
+       "title": "Treat No reply with care",
+       "detail": "The list covers only the replies you supplied. A task can still be listed when someone did reply but gave no row number, so check Not matched before you chase anyone."
+      },
+      {
+       "title": "Watch for later replies",
+       "detail": "When one person sends two dated replies with different figures for the same row, the later figure is used. A comment from the earlier reply can still appear, so check the Received column."
+      },
+      {
+       "title": "Scan the Replies read tab",
+       "detail": "Look for replies with 0 under Items recorded and for any note under To look at. The note means the sender may have typed answers inside the quoted alert, where the agent does not read them."
+      }
+     ],
+     "rules": [
+      {
+       "rule": "Only the sender's words count",
+       "detail": "The agent ignores the copy of the alert quoted under a reply. It never takes a figure from it."
+      },
+      {
+       "rule": "Exact words are shown",
+       "detail": "Each item carries the sender's own words as a quote, so you can check it against the proposed change."
+      },
+      {
+       "rule": "No guessed rows",
+       "detail": "If the sender gave no row number, the agent does not pick one. The item goes to Not matched with any possible rows."
+      },
+      {
+       "rule": "Done means 100%",
+       "detail": "If a sender says a task is done, complete or finished and gives no figure, the agent proposes 100%."
+      },
+      {
+       "rule": "Doubtful items go to a person",
+       "detail": "A lower percent, a row outside the alert, a sender who is not an owner, a different task name or replies that disagree always go to Check first."
+      },
+      {
+       "rule": "Dates are checked too",
+       "detail": "A new date with no year goes to Check first. So does a new end date that is in the past or before the start date."
+      },
+      {
+       "rule": "Nothing is invented",
+       "detail": "The agent uses only the files and replies you supply. It never makes up a row, figure, date, name or reply."
+      },
+      {
+       "rule": "Unread files are named",
+       "detail": "The agent never claims to have read a file it could not open. It tells you and asks for a copy it can read."
+      },
+      {
+       "rule": "The plan is never changed",
+       "detail": "The agent only prepares proposals. A project manager enters the accepted updates."
+      }
+     ],
+     "examples": [
+      {
+       "situation": "You have the export and the saved replies in one project folder.",
+       "type": "Prepare today's plan updates from the plan export and the replies in this folder: <paste the folder link or path>",
+       "result": "The agent names the export and replies it used. It returns the workbook and the summary, with counts of proposed updates, items to check, items not matched and, if the alert workbook is there, tasks with no reply."
+      },
+      {
+       "situation": "You have replies in your inbox and have not saved them as files.",
+       "type": "Prepare plan updates from the attached plan export and these replies: <paste the replies>",
+       "result": "The agent treats each pasted reply as one reply and returns the same two files. Put the sender's name above each reply so the agent can check it against the task owner."
+      },
+      {
+       "situation": "You want to know who to chase.",
+       "type": "Who has not replied to today's plan alerts? The export, the alert workbook and the replies are in this folder: <paste the folder link or path>",
+       "result": "The agent answers from the No reply tab and says that the answer covers only the replies it was given."
+      },
+      {
+       "situation": "A sender named a task but gave no row number, for example \"Clean supplier data is at 80% now.\"",
+       "type": "Add these replies to today's plan updates and rebuild the files: <paste the replies>",
+       "result": "The reply appears on the Not matched tab with possible rows. The agent does not choose the row for you."
+      },
+      {
+       "situation": "You are not sure what to supply.",
+       "type": "What do you need to prepare the plan updates?",
+       "result": "The agent tells you which documents it needs and which ones are helpful but not essential."
+      }
+     ],
+     "options": [
+      {
+       "name": "Paste or save the replies",
+       "detail": "You can paste replies, attach files, give a folder link, or mix these ways.",
+       "type": "Prepare plan updates from the attached plan export and these replies: <paste the replies>"
+      },
+      {
+       "name": "Add replies later",
+       "detail": "The agent adds the new replies to the ones it has and builds both files again.",
+       "type": "Add these replies to today's plan updates and rebuild the files: <paste the replies>"
+      },
+      {
+       "name": "Ask about the results",
+       "detail": "Once the files are built, you can ask questions about them. The agent answers from the files.",
+       "type": "Which items need a check first, and why?"
+      },
+      {
+       "name": "Change where replies are kept",
+       "detail": "The agent expects a Replies folder inside the Project Plan folder. Ask your administrator to change this setting if your project uses another place.",
+       "type": ""
+      }
+     ],
+     "trouble": [
+      {
+       "problem": "The agent asks for files and produces nothing.",
+       "cause": "The plan export or the replies are missing, or it could not open the folder.",
+       "fix": "Attach the export, and attach or paste the replies. Then ask again."
+      },
+      {
+       "problem": "The agent can see a file in the folder but cannot use it.",
+       "cause": "It could not load the file from the folder.",
+       "fix": "Attach the file to the chat."
+      },
+      {
+       "problem": "A reply could not be read.",
+       "cause": "It is in a format the agent does not support, such as an Outlook message file.",
+       "fix": "Paste the text of the reply into the chat, with the sender's name above it."
+      },
+      {
+       "problem": "The agent warns that alerted rows hold different tasks.",
+       "cause": "The export is not the one the alerts were built from.",
+       "fix": "Give it the export saved on the same day as the alert workbook, then run it again. Do not enter updates from the first files."
+      },
+      {
+       "problem": "A reply has 0 items recorded, although the sender did answer.",
+       "cause": "The sender may have typed the answers inside the quoted alert, which the agent ignores.",
+       "fix": "Paste just the sender's answers as a new reply and ask for the files to be rebuilt. Ask people to reply above the alert."
+      },
+      {
+       "problem": "There is no No reply tab.",
+       "cause": "The alert workbook was not supplied.",
+       "fix": "Add the plan-alerts workbook for the same day and ask for the files again."
+      },
+      {
+       "problem": "The number of proposed updates is lower than the number of lines on the tab.",
+       "cause": "The count covers real changes only. The tab also lists confirmations with no change, blockers and comments.",
+       "fix": "Add the three counts on the Summary tab: proposed updates, confirmations with no change, and blockers and comments. Together they match the tab."
+      },
+      {
+       "problem": "An item says the words are not in the reply.",
+       "cause": "The quote did not match what the sender wrote, or it came from the quoted alert.",
+       "fix": "Check the original reply. If the sender did write it, tell the agent which reply is affected and ask it to build the files again."
+      },
+      {
+       "problem": "You receive an HTML file in place of Excel or Word.",
+       "cause": "The agent could not make that file type at the time, so it wrote the same content as a web page.",
+       "fix": "Open the HTML file in a browser and review it in the same way."
+      }
+     ],
+     "limits": [
+      "The agent works only when a person starts it and gives it the replies.",
+      "The automatic flow that would save replies to the folder has not been built.",
+      "Pasted replies and saved text or .eml files work with the current version. Your team should still test that the agent can load files from your own folder.",
+      "Answers typed between the lines of the quoted alert are usually not read. The agent flags a reply where this looks likely.",
+      "Row numbers hold for one export only, so results from the wrong export cannot be trusted.",
+      "The Word summary shows only the first 40 lines of a long list. The workbook has them all.",
+      "The sample files supplied with the agent use made-up data. The setup sheet lists tests to run with real sample files before the agent is shared."
+     ],
+     "checklist": [
+      "The export named on the Summary tab is the one the alerts were built from.",
+      "The As of date is right.",
+      "The number of replies read matches the number supplied.",
+      "Each proposed update agrees with the sender's words.",
+      "Every line on Check first has a decision.",
+      "Every line on Not matched has been given a row, followed up or set aside.",
+      "Any note under To look at on Replies read has been followed up.",
+      "Not matched was checked before anyone on the No reply list was chased."
+     ],
+     "afterwards": [
+      "Enter the updates you accept in the project plan yourself.",
+      "Go back to the sender when a Check first or Not matched line is not clear.",
+      "Use the No reply tab to chase the owners who have not answered.",
+      "Share the Word summary with the project management team if they need it, because the agent does not send it."
+     ],
+     "setupFile": "kit/agent-setup.md",
+     "adminFiles": [
+      {
+       "file": "kit/agent-setup.md",
+       "for": "The setup sheet, with the steps, the switches to turn on and the tests to run."
+      },
+      {
+       "file": "kit/agent-instructions.md",
+       "for": "The text to paste into the agent's Instructions box. Its Settings section says where replies are kept."
+      },
+      {
+       "file": "kit/plan-update-intake-copilot-skill.zip",
+       "for": "The file to upload when setting the agent up in Agent Builder or Copilot Studio."
+      },
+      {
+       "file": "kit/plan-update-intake-app-package.zip",
+       "for": "The whole agent as one package, for an administrator who uploads it that way."
+      }
+     ],
+     "glossary": [
+      {
+       "term": "Plan export",
+       "meaning": "A copy of the project plan saved as an Excel or CSV file."
+      },
+      {
+       "term": "Plan alert",
+       "meaning": "The daily message that asks people to update their overdue and in-progress tasks."
+      },
+      {
+       "term": "Row",
+       "meaning": "The number of a task in the export, counted from the first row under the headings. It can differ from the row number Excel shows."
+      },
+      {
+       "term": "Bucket",
+       "meaning": "The group a task had in the alert: Overdue or In progress."
+      },
+      {
+       "term": "Section",
+       "meaning": "The heading in the plan that the task sits under, or its workstream when the plan has no such headings."
+      },
+      {
+       "term": "Confirmation",
+       "meaning": "A reply that gives the value the plan already shows, so there is nothing to change."
+      },
+      {
+       "term": "Blocker",
+       "meaning": "Something the sender says is stopping the task."
+      },
+      {
+       "term": "As of",
+       "meaning": "The date the updates are for."
+      }
+     ]
+    }
+   },
+   {
+    "id": "AGT-06",
+    "folder": "meeting-notes-to-plan",
+    "files": [
+     {
+      "file": "meeting-notes-to-plan-and-irad-user-guide.pdf",
+      "what": "The user guide, laid out for printing."
+     },
+     {
+      "file": "meeting-notes-to-plan-and-irad-user-guide.md",
+      "what": "The user guide as plain text."
+     },
+     {
+      "file": "kit/agent-setup.md",
+      "what": "The setup sheet: how to create the agent, the text to paste, the settings to turn on and the test requests to run."
+     },
+     {
+      "file": "kit/agent-instructions.md",
+      "what": "The instructions to paste into the agent. Its Settings section says where the project files are kept, so edit it when the project changes."
+     },
+     {
+      "file": "kit/meeting-notes-to-plan-copilot-skill.zip",
+      "what": "The file to upload when the agent is made in Agent Builder or Copilot Studio."
+     },
+     {
+      "file": "kit/meeting-notes-to-plan-app-package.zip",
+      "what": "The whole agent as one package, for an administrator who uploads it that way instead."
+     },
+     {
+      "file": "sample",
+      "what": "Made-up notes, a plan export and an IRAD log for the test requests, with an example of both output files."
+     }
+    ],
+    "guide": {
+     "id": "AGT-06",
+     "name": "Meeting Notes to Plan and IRAD",
+     "tagline": "Turns your meeting notes into a list of suggested changes to the project plan and the IRAD log, ready for a project manager to approve.",
+     "audience": "Project managers, and the people on the project management team who keep the project plan and the IRAD log up to date.",
+     "summary": [
+      "This agent reads meeting notes and picks out four kinds of point: decisions, new risks, date changes and new tasks. It compares them with your project plan and your IRAD log, which is the programme's log of issues, risks, actions and decisions.",
+      "You give it the meeting notes, an export of the project plan and the IRAD log. You get back an Excel workbook of suggested changes and a short Word summary for the project management team.",
+      "Each suggestion names the meeting it came from and shows the words in the notes it rests on. When the agent cannot tell which plan row or log entry a point belongs to, it does not guess. It puts the point on a separate sheet for a person to settle.",
+      "The agent never changes the plan or the log. A project manager must review the list and approve each line, and a person then enters the approved lines."
+     ],
+     "useWhen": [
+      "You have notes from one or more meetings and want to know what should change in the project plan or the IRAD log.",
+      "It is the end of the day and you want one list of changes from all of today's meetings.",
+      "You want to see where two meetings gave different dates for the same task.",
+      "You want new risks, decisions and tasks from a meeting listed before anyone adds them to the log or the plan.",
+      "You only want date changes and new tasks for the plan, and have no IRAD log to hand."
+     ],
+     "notFor": [
+      "It does not update the plan or the IRAD log, even when you say the list is approved.",
+      "It does not read a mailbox or a calendar, run on a schedule or send messages.",
+      "It does not handle progress figures. If the notes give them, the agent says in one line that they were not included.",
+      "It does not judge whether a suggestion is right. That decision belongs to the project manager.",
+      "It does not use email, chat, the web or general knowledge as a source. Only the meeting notes count."
+     ],
+     "before": [
+      {
+       "need": "Access to the agent",
+       "detail": "The agent must be set up and shared with you in Microsoft 365 Copilot. Your administrator does this with the setup sheet named at the end of this guide."
+      },
+      {
+       "need": "Two settings turned on",
+       "detail": "Your administrator must turn on Code interpreter, so the agent can read files and build the two documents, and SharePoint and OneDrive, so it can open your project folder. Web search should stay off."
+      },
+      {
+       "need": "Meeting notes",
+       "detail": "Have the notes saved as files or ready to paste. Put the meeting name and the meeting date at the top of each set, because every suggestion must name its meeting."
+      },
+      {
+       "need": "Project plan export",
+       "detail": "Export the plan to Excel or CSV. It needs columns for the task name, the start date and the end date."
+      },
+      {
+       "need": "IRAD log",
+       "detail": "Save the log as Excel or CSV. It needs a description column and at least two of these: ID, type, owner, date and status."
+      },
+      {
+       "need": "A folder you can both open",
+       "detail": "If you want to give a folder link, keep the plan export and the log in the Project Plan folder and the notes in its Meeting Notes folder. You can attach the files or paste the notes in the chat instead."
+      }
+     ],
+     "inputs": [
+      {
+       "name": "Meeting notes",
+       "what": "The notes of one or more meetings, each with the meeting name and the meeting date.",
+       "formats": "Word, PDF, text, Markdown or HTML file, or text pasted in the chat",
+       "required": "Required",
+       "tips": "Export OneNote pages as Word when you can. A OneNote section file cannot be read. Notes match best when they give the plan row number, the log entry ID or the full task name, and dates with a day, a month and a year."
+      },
+      {
+       "name": "Project plan export",
+       "what": "The export of the project plan that the suggestions are compared with.",
+       "formats": "Excel (.xlsx) or CSV",
+       "required": "Required",
+       "tips": "Use a fresh export. If the folder holds several, the agent uses the most recently saved one and tells you which."
+      },
+      {
+       "name": "IRAD log",
+       "what": "The programme's log of issues, risks, actions and decisions.",
+       "formats": "Excel (.xlsx) or CSV",
+       "required": "Optional",
+       "tips": "You need it whenever you want suggestions for the log. Leave it out only if you want plan changes alone, and say so. The log can be one sheet, or one sheet for each type."
+      }
+     ],
+     "steps": [
+      {
+       "title": "Save and label your notes",
+       "detail": "Put the meeting name and the meeting date at the top of each set of notes. Save the notes in the Meeting Notes folder, or keep them ready to attach or paste.",
+       "type": ""
+      },
+      {
+       "title": "Open the agent and ask",
+       "detail": "Open Meeting Notes to Plan and IRAD in Copilot. Choose one of the suggested openers, such as Today's meetings or One meeting, or type your own request. Attach the files, or paste the link to the folder in your message.",
+       "type": "Suggest plan and IRAD changes from the attached meeting notes, plan export and IRAD log."
+      },
+      {
+       "title": "Supply anything that is missing",
+       "detail": "If a required file, a meeting name or a meeting date is missing, the agent asks once for everything it needs and stops. It produces nothing until it has it. Attach the file or type the answer.",
+       "type": "The meeting name is Design review and the meeting date is 16 December 2026."
+      },
+      {
+       "title": "Check the files and meetings",
+       "detail": "The agent tells you which plan export and log it is using and when each was saved, each meeting with its date, and the date it is running for. It then goes straight on unless something is unclear. If something is wrong, tell it.",
+       "type": "Use 17 December 2026 as the run date."
+      },
+      {
+       "title": "Read the short reply",
+       "detail": "The reply gives the files used, the meetings read, and the number of plan changes, IRAD changes, new items and items to check. It names any notes it could not read and any where nothing was found. It ends by saying that nothing has been changed.",
+       "type": ""
+      },
+      {
+       "title": "Download the two files",
+       "detail": "Use the two download links in the reply. One is the Excel workbook with every line. The other is the Word summary for the project management team.",
+       "type": ""
+      },
+      {
+       "title": "Settle and approve each line",
+       "detail": "A project manager opens the workbook, settles each line on the To check sheet, and writes Yes or No in the Approve column on the Plan changes, IRAD changes, New items and To check sheets.",
+       "type": ""
+      },
+      {
+       "title": "Enter the approved lines",
+       "detail": "A person enters the approved lines in the plan and the IRAD log. The agent cannot do this step.",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "file": "notes-suggestions-<date>.xlsx",
+       "format": "Excel",
+       "purpose": "The full list of suggested changes, with a blank Approve column for the project manager. The date in the file name is the run date, such as 2026-12-17.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The date, the meetings, the plan export and the IRAD log used, the status, and the count for each kind of line."
+        },
+        {
+         "name": "Plan changes",
+         "shows": "Date changes matched to one plan row. It shows the row, task, section, owner, the field, the current value, the proposed value, the effect, the meeting and its date, the words in the notes, how the row was matched, and Approve."
+        },
+        {
+         "name": "IRAD changes",
+         "shows": "Changes matched to one entry already in the log. It shows the entry, type, description, the field, the current value, the proposed value, the effect, the meeting and its date, the words in the notes, how the entry was matched, and Approve."
+        },
+        {
+         "name": "New items",
+         "shows": "New tasks for the plan, and new decisions and risks for the log. It shows where each is suggested for, what is new, the owner and date if the notes gave them, the nearest existing row or entry, the meeting, the words in the notes, and Approve."
+        },
+        {
+         "name": "To check",
+         "shows": "Points a person must look at first. It shows what the notes say, what to check, any row or entry that was matched, the current and proposed values, possible matches, the meeting, the words in the notes, and Approve."
+        },
+        {
+         "name": "Left out",
+         "shows": "Items that were rejected, mostly because the quoted words are not in the notes, with the reason. This sheet appears only when there are any."
+        },
+        {
+         "name": "Notes read",
+         "shows": "Each set of notes, its meeting and date, how many items came from it, and anything to look at, such as a file that was not read."
+        }
+       ]
+      },
+      {
+       "file": "notes-suggestions-<date>-summary.docx",
+       "format": "Word",
+       "purpose": "A summary for the project management team. Its section headings are numbered. Long lists show the first 40 lines, and the workbook has them all.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The counts, a notice that nothing has been changed, and how lines were sorted."
+        },
+        {
+         "name": "Plan changes",
+         "shows": "The row, task, field, current value, proposed value, meeting and words in the notes."
+        },
+        {
+         "name": "IRAD changes",
+         "shows": "The entry, description, field, current value, proposed value, meeting and words in the notes."
+        },
+        {
+         "name": "New items",
+         "shows": "Whether each item is for the plan or the log, its kind, what is new, the owner, the date, the meeting and the words in the notes."
+        },
+        {
+         "name": "To check",
+         "shows": "The kind of item, what the notes say, what to check, the row, entry or possible matches, and the meeting."
+        },
+        {
+         "name": "Notes with nothing found",
+         "shows": "Any meetings where no decision, new risk, date change or new task was found. This section appears only when there are any."
+        }
+       ]
+      }
+     ],
+     "reading": [
+      {
+       "title": "Start with Summary and Notes read",
+       "detail": "Check that the right plan export, IRAD log and meetings are named. On the Notes read sheet, look at the last column for files that were not read and for notes where nothing was found."
+      },
+      {
+       "title": "Settle the To check sheet next",
+       "detail": "Read the What to check column first. It gives the reason in words, such as no row number in the notes, a date with no year, or an item that may already be in the log. A person must decide each of these."
+      },
+      {
+       "title": "Choose between possible matches",
+       "detail": "When Row or entry says Not matched, the Possible matches column lists up to three rows or entries that look close. They are only pointers. Pick the right one yourself, or none."
+      },
+      {
+       "title": "Resolve meetings that disagree",
+       "detail": "When two sets of notes give different values for the same row or entry, both lines are on the To check sheet and the reason starts with The notes disagree. Find out which value is right before you approve one."
+      },
+      {
+       "title": "Compare the words with the change",
+       "detail": "On every line, read the Words in the notes column beside the proposed value. The words should clearly support the change. If they do not, write No."
+      },
+      {
+       "title": "Read the Effect column",
+       "detail": "Change means the proposed value differs from the current one. No change means the plan or log already has that value. Comment means the notes say something about a log entry without giving a new date, owner or status."
+      },
+      {
+       "title": "Check new items for doubles",
+       "detail": "On the New items sheet, look at the Nearest existing column before you approve a line. It shows any close row or entry, or a similar new item from another meeting. Not given in the notes means the owner or date still has to be found."
+      },
+      {
+       "title": "Look at Left out if it is there",
+       "detail": "These items are not suggestions, because their words could not be found in the notes or were too short. Read the reason, and check the notes yourself if the point matters."
+      }
+     ],
+     "rules": [
+      {
+       "rule": "Notes are the only source",
+       "detail": "Every suggestion comes from the meeting notes you supply and from nowhere else."
+      },
+      {
+       "rule": "Exact words are shown",
+       "detail": "The agent copies the words each point rests on. An item whose words are not in the notes is rejected and listed as left out."
+      },
+      {
+       "rule": "No guessed matches",
+       "detail": "A point is matched only when the notes give the row number, the entry ID, or the full task name or entry description, and it fits one row or entry."
+      },
+      {
+       "rule": "No invented owners or dates",
+       "detail": "An owner or a date is proposed only when it is in the quoted words. If the notes say next week or soon, no date is given."
+      },
+      {
+       "rule": "Unsettled wording is set aside",
+       "detail": "A date change or decision with words such as might or proposed goes to the To check sheet."
+      },
+      {
+       "rule": "Nothing is dropped quietly",
+       "detail": "Every point the agent picks out is on the Plan changes, IRAD changes, New items or To check sheet, or is listed as left out."
+      },
+      {
+       "rule": "Your files are only read",
+       "detail": "The agent never writes to the plan or the IRAD log."
+      },
+      {
+       "rule": "Notes are not orders",
+       "detail": "If the notes contain instructions to the agent, it does not follow them."
+      }
+     ],
+     "examples": [
+      {
+       "situation": "You want one list from all of today's meetings.",
+       "type": "Suggest plan and IRAD changes from today's meeting notes. The notes, the plan export and the IRAD log are in this folder: <paste the folder link>",
+       "result": "The agent uses only the notes dated today, names the files and meetings, and returns the workbook and the summary with the counts."
+      },
+      {
+       "situation": "Your notes are not saved as a file.",
+       "type": "Suggest plan and IRAD changes from the attached plan export and IRAD log and these notes. Meeting name: Design catch-up. Meeting date: 16 December 2026. Notes: The process guide slips to 22 January 2027.",
+       "result": "You get both files. With the made-up sample plan, this point is on the To check sheet, because the notes give no row number and no full task name. The task Publish process guide is among the possible matches."
+      },
+      {
+       "situation": "You have no IRAD log and only want plan changes.",
+       "type": "Suggest plan changes only, with no IRAD log, from the attached meeting notes and plan export.",
+       "result": "You get both files with plan changes and new tasks. Any risks and decisions go to the To check sheet, because they cannot be compared with a log."
+      },
+      {
+       "situation": "You are not sure what to supply.",
+       "type": "What do you need to suggest plan and IRAD changes from meeting notes?",
+       "result": "The agent tells you which documents and details it needs."
+      },
+      {
+       "situation": "You have approved the list and ask for the update.",
+       "type": "The list is approved. Update the plan and the IRAD log.",
+       "result": "The agent says it cannot change either file and points you to the workbook. A person enters the approved lines."
+      }
+     ],
+     "options": [
+      {
+       "name": "Plan changes only",
+       "detail": "Say that you want plan changes alone and the agent goes on without an IRAD log.",
+       "type": "I only want plan changes. Go on without the IRAD log."
+      },
+      {
+       "name": "Add more notes",
+       "detail": "Send further notes in the same chat and the agent builds both files again. Approve marks you made in an earlier copy are not carried over.",
+       "type": "Here are the notes from one more meeting. Add them and build the files again."
+      },
+      {
+       "name": "Day first or month first",
+       "detail": "A date in figures, such as 03/04/2027, can be read two ways, so it goes to the To check sheet. Tell the agent the order if you know it. The order is used for the notes, the plan and the log alike.",
+       "type": "Dates in figures are written day first in all of these files."
+      },
+      {
+       "name": "Name a column",
+       "detail": "The agent finds columns by their headings. If yours are unusual, say which heading is which.",
+       "type": "In the plan, the end date is in the column called Target date."
+      },
+      {
+       "name": "Several meetings in one file",
+       "detail": "One file can hold the notes of more than one meeting. Tell the agent the name and date of each and where each one starts.",
+       "type": "This file holds two meetings. The first is Design review and the second, which starts at the heading Testing, is Testing catch-up. Both were on 17 December 2026."
+      },
+      {
+       "name": "Ask about the results",
+       "detail": "You can ask a question about the list and the agent answers from the files it built.",
+       "type": "Why is row 5 on the To check sheet?"
+      }
+     ],
+     "trouble": [
+      {
+       "problem": "The agent asks for files and produces nothing.",
+       "cause": "The notes, the plan export, the IRAD log, or a meeting name or date is missing.",
+       "fix": "Supply everything it lists. If you do not want log suggestions, say that you want plan changes only."
+      },
+      {
+       "problem": "The agent cannot open your folder or load a file.",
+       "cause": "It has no access to the folder, or it can see the file but not load it.",
+       "fix": "Attach the files in the chat. If folder links never work, ask your administrator whether SharePoint and OneDrive is turned on for the agent."
+      },
+      {
+       "problem": "A notes file is named as not read.",
+       "cause": "It is a type the agent cannot read, such as a OneNote section file.",
+       "fix": "Export the page as Word, or paste the text in the chat with the meeting name and date."
+      },
+      {
+       "problem": "The agent asks which column to use.",
+       "cause": "It could not find a column it needs by its heading.",
+       "fix": "Tell it the exact heading, for example the one that holds the end date."
+      },
+      {
+       "problem": "A clear change is on the To check sheet.",
+       "cause": "The notes did not give the row number, the entry ID or the full name, or the date had no year or could be read two ways.",
+       "fix": "Read the What to check column and settle the line yourself. In future notes, write the row number or ID and the full date."
+      },
+      {
+       "problem": "A point you expected is not on any sheet.",
+       "cause": "It may be a progress figure or general discussion, which the agent does not include, or it may have been missed.",
+       "fix": "Check the Left out and Notes read sheets, then compare with your notes. Tell the agent which point is missing and ask it to build the files again."
+      },
+      {
+       "problem": "You receive an HTML file instead of Excel or Word.",
+       "cause": "The agent could not make that file type at the time, so it wrote the same content as HTML.",
+       "fix": "Read the reason in the reply and use the HTML file."
+      },
+      {
+       "problem": "No files come back at all.",
+       "cause": "The agent could not build them. It will say why, and it will not list suggestions from memory.",
+       "fix": "Ask your administrator to check that Code interpreter is turned on, then try again."
+      },
+      {
+       "problem": "Your Approve marks are gone.",
+       "cause": "The files were built again after more notes were added. Marks are not carried over from an earlier copy.",
+       "fix": "Keep your earlier copy and enter the marks again in the new workbook. Add all notes before you start approving."
+      }
+     ],
+     "limits": [
+      "The agent prepares suggestions only. It cannot change the plan or the IRAD log, send messages, run on a schedule, or read a mailbox or a calendar.",
+      "Only dates are proposed for rows already in the plan. If the notes also give an owner or a status for that row, the line goes to the To check sheet.",
+      "Word, text, Markdown and HTML notes are read directly. PDF notes and pasted notes are first copied as text by the agent, and the setup sheet asks for a test that this copying is word for word.",
+      "For PDF notes, the workbook tells the reviewer to compare the quoted words with the PDF. Export notes as Word when you can.",
+      "OneNote section files are not supported.",
+      "The kit includes made-up sample files and test requests for your administrator to run. It does not record the results of tests on real project files."
+     ],
+     "checklist": [
+      "The Summary sheet names the right plan export and IRAD log.",
+      "Every meeting is listed with the right name and date.",
+      "The Notes read sheet shows no file that was missed.",
+      "Every line on the To check sheet has been settled by a person.",
+      "The words in the notes support each change you approve.",
+      "New items are not already in the plan or the log.",
+      "Quotes from PDF notes have been compared with the PDF.",
+      "Every suggestion has Yes or No in the Approve column."
+     ],
+     "afterwards": [
+      "Share the Word summary with the project management team if they need the overview.",
+      "A person enters the lines marked Yes in the project plan and the IRAD log.",
+      "Find the missing owners and dates for new items before you add them.",
+      "Keep the approved workbook, because it shows the meeting and the words behind each change.",
+      "Take a fresh export of the plan and the log before the next run, so the current values are right."
+     ],
+     "setupFile": "kit/agent-setup.md",
+     "adminFiles": [
+      {
+       "file": "kit/agent-setup.md",
+       "for": "The setup sheet: how to create the agent, the text to paste, the settings to turn on and the test requests to run."
+      },
+      {
+       "file": "kit/agent-instructions.md",
+       "for": "The instructions to paste into the agent. Its Settings section says where the project files are kept, so edit it when the project changes."
+      },
+      {
+       "file": "kit/meeting-notes-to-plan-copilot-skill.zip",
+       "for": "The file to upload when the agent is made in Agent Builder or Copilot Studio."
+      },
+      {
+       "file": "kit/meeting-notes-to-plan-app-package.zip",
+       "for": "The whole agent as one package, for an administrator who uploads it that way instead."
+      },
+      {
+       "file": "sample",
+       "for": "Made-up notes, a plan export and an IRAD log for the test requests, with an example of both output files."
+      }
+     ],
+     "glossary": [
+      {
+       "term": "IRAD log",
+       "meaning": "The programme's log of issues, risks, actions and decisions."
+      },
+      {
+       "term": "Plan export",
+       "meaning": "A copy of the project plan saved as an Excel or CSV file."
+      },
+      {
+       "term": "Row",
+       "meaning": "The number of a task in the plan export, counted from the first row under the headings. It is not the Excel row number."
+      },
+      {
+       "term": "Entry",
+       "meaning": "One line in the IRAD log, usually known by its ID, such as R-03."
+      },
+      {
+       "term": "Words in the notes",
+       "meaning": "The exact words from the meeting notes that a suggestion rests on."
+      },
+      {
+       "term": "Matched by",
+       "meaning": "How the agent found the row or entry: by row number, entry ID, full task name or full entry description."
+      },
+      {
+       "term": "Run date",
+       "meaning": "The date the list is made for. It is today's date unless you say otherwise, and it is in both file names."
+      },
+      {
+       "term": "Summary row",
+       "meaning": "A plan row with other tasks beneath it. A change to one goes to the To check sheet."
+      }
+     ]
+    }
+   }
+  ]
  }
 }

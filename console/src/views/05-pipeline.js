@@ -62,7 +62,7 @@
     return '<div class="section pipeline-first"><div class="section-head"><h2>Every agent</h2><span class="small muted">Who owns it and whether it has been handed over.</span></div>' +
       '<div class="table-wrap"><table class="table"><thead><tr><th>ID</th><th>Agent</th><th>Owner</th><th>Built</th><th>Shipped</th><th>Where it stands</th><th>Left before it ships</th></tr></thead><tbody>' +
       agents.map(function (it) {
-        return '<tr' + (it.shipped ? '' : ' class="amber-row"') + '><td class="id">' + esc(it.id) + '</td><td><b>' + esc(it.name) + '</b></td><td>' + esc(it.owner) + '</td><td class="num">' + esc(Con.fmtDate(it.completedOn)) + '</td><td>' +
+        return '<tr' + (it.shipped ? '' : ' class="amber-row"') + '><td class="id">' + esc(it.id) + '</td><td><b>' + esc(it.name) + '</b>' + (Con.guideFor(it.id) ? '<br><a class="small" href="#guides?id=' + esc(encodeURIComponent(it.id)) + '">User guide</a>' : '') + '</td><td>' + esc(it.owner) + '</td><td class="num">' + esc(Con.fmtDate(it.completedOn)) + '</td><td>' +
           (it.shipped ? '<span class="pill green"><span class="dot"></span>Shipped ' + esc(Con.fmtDate(it.shippedOn)) + '</span>' : '<span class="pill amber"><span class="dot"></span>Not yet</span>') +
           '</td><td>' + esc(it.step) + '</td><td>' + (it.shipped ? '' : esc(it.left)) + '</td></tr>';
       }).join('') + '</tbody></table></div></div>';

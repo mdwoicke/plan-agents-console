@@ -188,7 +188,7 @@
         '<h3>' + esc(a.name) + '</h3><p class="small muted">' + esc(a.purpose) + '</p>' +
         '<div class="overview-foot"><span class="eyebrow">Milestones</span><div class="meter good overview-meter"><span class="track"><span class="fill" style="width:' + (ms.length ? Math.round(done / ms.length * 100) : 0) + '%"></span></span><span class="val">' + done + ' of ' + ms.length + '</span></div>' +
         '<span class="eyebrow">Capabilities</span><div class="overview-caps">' + (states.length ? states.map(function (x) { return '<span class="pill ' + esc(Con.tone('capability', x.k)) + '"><span class="dot"></span>' + esc(Con.label('capability', x.k)) + ' <span class="num">' + x.n + '</span></span>'; }).join('') : '<span class="small muted">None listed.</span>') + '</div>' +
-        '<a class="small" href="#agents?id=' + esc(encodeURIComponent(a.id)) + '">Open its set-up</a></div></article>';
+        '<a class="small" href="#agents?id=' + esc(encodeURIComponent(a.id)) + '">Open its set-up</a>' + (Con.guideFor(a.id) ? ' <a class="small" href="#guides?id=' + esc(encodeURIComponent(a.id)) + '">User guide</a>' : '') + '</div></article>';
     }).join('') + '</div></section>';
   }
 

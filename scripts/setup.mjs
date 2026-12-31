@@ -57,7 +57,7 @@ for (const { agent, dest, instructionChars } of gathered) {
   L.push('- [ ] Under Skills choose Add and upload `' + d + '/' + agent.skill + '-copilot-skill.zip`.');
   L.push('- [ ] Turn on the capabilities listed in `agent-setup.md`.');
   L.push('- [ ] Run the test prompts in `agent-setup.md` on the Try it tab, using the files in `' + d + '/sample/`.');
-  L.push('- [ ] Share the agent with the people who will use it.');
+  L.push('- [ ] Share the agent with the people who will use it, and give them its user guide (the User guides screen in the console, or the `-user-guide.pdf` file in `agents/' + agent.folder + '/`).');
   for (const x of agent.extras || []) if (fs.existsSync(path.join(dest, x.file.replace(/^kit\//, '')))) L.push('- Also here: `' + d + '/' + x.file.replace(/^kit\//, '') + '`. ' + x.what);
   L.push('- `' + agent.skill + '-app-package.zip` is only for teams that deploy with Agents Toolkit or an admin upload. Most people do not need it.', '');
 }

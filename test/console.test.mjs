@@ -10,7 +10,7 @@ test('the console builds into one self-contained page', () => {
     assert.ok(!page.includes(marker), 'marker left in the page: ' + marker);
   }
   assert.equal((page.match(/<script/gi) || []).length, (page.match(/<\/script>/gi) || []).length, 'script tags are balanced');
-  assert.equal(r.screens, 12);
+  assert.equal(r.screens, 13);
   assert.equal(r.agents, 3);
 });
 
@@ -29,5 +29,16 @@ test('every screen file registers a screen', () => {
   const dir = new URL('../console/src/views/', import.meta.url);
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js'))) {
     assert.match(fs.readFileSync(new URL(f, dir), 'utf8'), /Con\.view\(\s*'[a-z]+'/, f + ' calls Con.view');
+  }
+});
+
+test('every agent has a user guide, and every file the console links to exists', () => {
+  const data = JSON.parse(fs.readFileSync(new URL('../console/data/console.json', import.meta.url), 'utf8'));
+  const guides = data.guides.items;
+  for (const a of data.agents) assert.ok(guides.some((g) => g.id === a.id), a.id + ' has a user guide');
+  for (const g of guides) {
+    assert.ok(g.guide.steps.length && g.guide.outputs.length, g.id + ' guide has steps and outputs');
+    assert.ok(g.files.some((f) => f.file.endsWith('-user-guide.pdf')) && g.files.some((f) => f.file.endsWith('-user-guide.md')), g.id + ' lists its guide files');
+    for (const f of g.files) assert.ok(fs.existsSync(new URL('../agents/' + g.folder + '/' + f.file, import.meta.url)), g.folder + '/' + f.file + ' exists');
   }
 });

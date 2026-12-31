@@ -148,6 +148,8 @@
 
       var who = card('Who, when and what it reads', '<dl class="kv agents-kv"><dt>Who uses it</dt><dd>' + Con.esc(a.users) + '</dd><dt>How it starts</dt><dd>' + Con.esc(a.starts) + '</dd><dt>What it reads</dt><dd>' + Con.esc(a.reads) + '</dd><dt>Package</dt><dd>' + Con.esc(a.kit) + '</dd></dl>');
 
+      var docs = card('Guides and documents', Con.guideDocsHtml(a.id), Con.guideFor(a.id) ? '<a class="btn sm" href="#guides?id=' + Con.esc(encodeURIComponent(a.id)) + '">Open the user guide</a>' : '');
+
       var flow = card('What it does, end to end', '<ol class="agents-flow">' + a.steps.map(function (s, i) {
         return '<li><span class="agents-step mono" aria-hidden="true">' + (i + 1) + '</span><span>' + Con.esc(s) + '</span></li>';
       }).join('') + '</ol>');
@@ -173,7 +175,7 @@
         actionsHtml: '<button class="btn" type="button" id="agents-copy">Copy set-up as text</button>'
       }) +
         '<div class="callout agents-note"><b class="agents-nowrap">This is a record</b><span>The console cannot change the agents in Copilot. A status, switch, rule or setting changed here records the intended set-up, and a person then copies it into the agent.</span></div>' +
-        '<div class="agents-layout"><nav class="agents-list" aria-label="Choose an agent">' + list + '</nav><div class="agents-detail">' + header + who + flow + rules + settings + produces + needs + runs + '</div></div>';
+        '<div class="agents-layout"><nav class="agents-list" aria-label="Choose an agent">' + list + '</nav><div class="agents-detail">' + header + docs + who + flow + rules + settings + produces + needs + runs + '</div></div>';
 
       function each(sel, fn) { Array.prototype.forEach.call(box.querySelectorAll(sel), fn); }
       function on(id, ev, fn) { box.querySelector('#' + id).addEventListener(ev, fn); }

@@ -92,6 +92,7 @@ Each agent folder has the same shape:
 |---|---|
 | `agent-spec.json` | The definition the kit was generated from. |
 | `kit/agent-instructions.md` | The instructions to paste into the agent. |
+| `<agent>-user-guide.pdf` and `.md` | The user guide for the people who run the agent: what to give it, the steps, how to read the output, what to do when something goes wrong. |
 | `kit/agent-setup.md` | Name, description, starters, capabilities, upload steps and test prompts. |
 | `kit/<name>-copilot-skill.zip` | The skill to upload to the agent. |
 | `kit/<name>-app-package.zip` | The same agent as an app package, for Agents Toolkit or an admin upload. |
@@ -106,9 +107,12 @@ Open `out/console/agent-admin-console.html` in a browser, or run `npm start`. It
 
 - It starts with made-up sample data. Enter your own project management team and roster on the Workstreams screen, and load your own plan rows on the Plan export screen.
 - Every change saves in the browser you are using, on that computer only. Use "Download a backup" in Data and settings to keep or share your data.
+- The User guides screen holds the full guide for each agent, and the Agents screen lists every guide and kit file. The file links open when the console is opened from this folder or with `npm start`.
 - A setting changed in the console is a record of the intended set-up. A person then copies it into the agent in Copilot.
 
 To change the starting data, edit `console/data/console.json`, run `npm run build`, then choose "Reset to the sample data" in Data and settings.
+
+To change a guide, edit its entry under `guides` in `console/data/console.json` and the two guide files in the agent's folder, then run `npm run build`.
 
 To change a screen, edit its file in `console/src/views/` and run `npm run build`. `console/CONTRACT.md` describes the shared functions and the look.
 
