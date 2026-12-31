@@ -112,7 +112,7 @@ Open `out/console/agent-admin-console.html` in a browser, or run `npm start`. It
 
 To change the starting data, edit `console/data/console.json`, run `npm run build`, then choose "Reset to the sample data" in Data and settings.
 
-To change a guide, edit its entry under `guides` in `console/data/console.json` and the two guide files in the agent's folder, then run `npm run build`.
+To change a guide, edit its entry under `guides` in `console/data/console.json` and the Markdown guide in the agent's folder, then run `npm run build`. The PDF is a printed copy of the same text and is not rebuilt by this project.
 
 To change a screen, edit its file in `console/src/views/` and run `npm run build`. `console/CONTRACT.md` describes the shared functions and the look.
 
