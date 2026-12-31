@@ -101,13 +101,17 @@ Each agent folder has the same shape:
 
 Project Plan Alerts also has `kit/email-flow-setup.md` (the Power Automate flow that sends the messages), build prompts that have Copilot do the building, and a Copilot Studio route with an illustrated guide in `kit/copilot-studio/`.
 
+## Updating a copy you already set up
+
+Open the folder in Claude Code and type `/update`, or ask it to update the project. It follows `UPDATE.md`: it has you save a backup of your console data, pulls the changes, rebuilds, runs the tests and checks the new screens are there.
+
 ## Using the console
 
 Open `out/console/agent-admin-console.html` in a browser, or run `npm start`. It needs no network.
 
 - It starts with made-up sample data. Enter your own project management team and roster on the Workstreams screen, and load your own plan rows on the Plan export screen.
 - Every change saves in the browser you are using, on that computer only. Use "Download a backup" in Data and settings to keep or share your data.
-- The User guides screen holds the full guide for each agent, and the Agents screen lists every guide and kit file. The file links open when the console is opened from this folder or with `npm start`.
+- The User guides screen holds the full guide for six agents: the three in this project, and three more whose guides are in `guides/` (their kits are not part of this project). The Agents screen lists every guide and kit file. The file links open when the console is opened from this folder or with `npm start`.
 - A setting changed in the console is a record of the intended set-up. A person then copies it into the agent in Copilot.
 
 To change the starting data, edit `console/data/console.json`, run `npm run build`, then choose "Reset to the sample data" in Data and settings.

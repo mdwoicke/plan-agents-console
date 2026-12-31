@@ -6,6 +6,10 @@ This repository holds three Microsoft 365 Copilot agent kits (`agents/`) and the
 
 Follow `.claude/commands/setup.md` from start to finish. The person can also type `/setup`.
 
+## When asked to update, upgrade or pull in the latest changes
+
+Follow `UPDATE.md` from start to finish. The person can also type `/update`.
+
 ## Facts you need
 
 - Node 22.6.0 or later is the only requirement. There are no packages, so never run `npm install`, and never add a dependency.

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { AGENTS_DIR, CONSOLE_DIR, rel, walk } from '../scripts/lib/common.mjs';
+import { AGENTS_DIR, CONSOLE_DIR, ROOT, rel, walk } from '../scripts/lib/common.mjs';
 
 const TEXT = /\.(md|txt|json|js|css|html|py|eml)$/i;
 const RULES = [
@@ -17,7 +17,7 @@ function textOf(file) {
   return fs.readFileSync(file, 'utf8').replace(/base64,[A-Za-z0-9+/=\s]+/g, 'base64,');
 }
 
-for (const dir of [AGENTS_DIR, CONSOLE_DIR]) {
+for (const dir of [AGENTS_DIR, CONSOLE_DIR, path.join(ROOT, 'guides')]) {
   test('wording rules hold in ' + rel(dir), () => {
     const found = [];
     for (const name of walk(dir).filter((n) => TEXT.test(n))) {

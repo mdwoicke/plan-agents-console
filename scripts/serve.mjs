@@ -2,19 +2,21 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { AGENTS_DIR, CONSOLE_OUT } from './lib/common.mjs';
+import { AGENTS_DIR, CONSOLE_OUT, ROOT } from './lib/common.mjs';
 import { buildConsole } from './build-console.mjs';
 
 if (!fs.existsSync(CONSOLE_OUT)) buildConsole();
 const TYPES = { '.pdf': 'application/pdf', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.zip': 'application/zip' };
+const GUIDES_DIR = path.join(ROOT, 'guides');
 const port = Number(process.argv[2]) || Number(process.env.PORT) || 4173;
 const server = http.createServer((req, res) => {
   const url = (req.url || '/').split('?')[0];
-  // The console links to each agent's guides and kit files: serve those, read only, from the agents folder.
-  if (req.method === 'GET' && url.startsWith('/agents/')) {
+  // The console links to each agent's guides and kit files: serve those, read only, from the agents and guides folders.
+  const area = url.startsWith('/agents/') ? ['/agents/', AGENTS_DIR] : url.startsWith('/guides/') ? ['/guides/', GUIDES_DIR] : null;
+  if (req.method === 'GET' && area) {
     let file = '';
-    try { file = path.resolve(AGENTS_DIR, decodeURIComponent(url.slice('/agents/'.length))); } catch { file = ''; }
-    const inside = file.startsWith(AGENTS_DIR + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile();
+    try { file = path.resolve(area[1], decodeURIComponent(url.slice(area[0].length))); } catch { file = ''; }
+    const inside = file.startsWith(area[1] + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile();
     if (!inside) { res.writeHead(404, { 'content-type': 'text/plain' }); res.end('Not found'); return; }
     const ext = path.extname(file).toLowerCase();
     res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });

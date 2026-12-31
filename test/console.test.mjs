@@ -35,10 +35,12 @@ test('every screen file registers a screen', () => {
 test('every agent has a user guide, and every file the console links to exists', () => {
   const data = JSON.parse(fs.readFileSync(new URL('../console/data/console.json', import.meta.url), 'utf8'));
   const guides = data.guides.items;
+  assert.deepEqual(guides.map((g) => g.id), ['AGT-01', 'AGT-02', 'AGT-03', 'AGT-04', 'AGT-05', 'AGT-06']);
   for (const a of data.agents) assert.ok(guides.some((g) => g.id === a.id), a.id + ' has a user guide');
   for (const g of guides) {
     assert.ok(g.guide.steps.length && g.guide.outputs.length, g.id + ' guide has steps and outputs');
     assert.ok(g.files.some((f) => f.file.endsWith('-user-guide.pdf')) && g.files.some((f) => f.file.endsWith('-user-guide.md')), g.id + ' lists its guide files');
-    for (const f of g.files) assert.ok(fs.existsSync(new URL('../agents/' + g.folder + '/' + f.file, import.meta.url)), g.folder + '/' + f.file + ' exists');
+    const base = (g.fileBase || data.guides.fileBase).replace('../../', '../');
+    for (const f of g.files) assert.ok(fs.existsSync(new URL(base + g.folder + '/' + f.file, import.meta.url)), g.folder + '/' + f.file + ' exists');
   }
 });

@@ -1590,8 +1590,1425 @@
  "guides": {
   "fileBase": "../../agents/",
   "httpBase": "/agents/",
-  "where": "agents folder of this project",
+  "where": "project",
   "items": [
+   {
+    "id": "AGT-01",
+    "folder": "correspondence-finder",
+    "fileBase": "../../guides/",
+    "httpBase": "/guides/",
+    "note": "The agent's kit is not part of this project, so the set-up files are not listed here. Ask your administrator for them. System names in this guide have been made general.",
+    "files": [
+     {
+      "file": "correspondence-finder-user-guide.pdf",
+      "what": "The user guide, laid out for printing."
+     },
+     {
+      "file": "correspondence-finder-user-guide.md",
+      "what": "The user guide as plain text."
+     }
+    ],
+    "guide": {
+     "id": "AGT-01",
+     "name": "Correspondence Finder",
+     "tagline": "Reads every document in a folder you choose and lists each letter, notice or other document it mentions in an Excel inventory, with the source of every finding.",
+     "audience": "Product owners, business analysts and project managers who need to know what correspondence a set of requirement and process documents calls for.",
+     "summary": [
+      "The agent searches requirement, process flow and readiness documents for fulfillment and correspondence items, such as letters, notices, statements, ID cards and forms. You can also ask it to search for a different topic.",
+      "You give it a link to a SharePoint folder, or attach the files. It lists the files it found, shows you the standard search, asks what you want to change, and starts only after you agree.",
+      "You get back one Excel workbook. It groups the findings by capability area, quotes the source text for each one, and shows how much of every file was read. If you attach an earlier version of the inventory, the workbook also marks what is new, changed or no longer listed.",
+      "The workbook is a draft. The product owner for each capability area must check it before anyone relies on it."
+     ],
+     "useWhen": [
+      "You need a first inventory of the letters, notices and other documents described across a set of requirements and process flows.",
+      "You want to see which findings match an item in your current fulfillment inventory and which do not.",
+      "You want to check one capability area or one document only.",
+      "You want to search the same documents for a different topic, such as reports and extracts.",
+      "You have an earlier version of the inventory and want to see what is different now.",
+      "You have two or more versions of the inventory and only want to know what changed between them."
+     ],
+     "notFor": [
+      "It does not change your documents. It only reads them.",
+      "It does not confirm requirements. The workbook is a draft for validation, not a confirmed requirement list.",
+      "It does not count emails, standard reports, dashboards, data extracts or system-to-system files as fulfillment in the standard search. It lists them separately so you can check the decision.",
+      "It does not add items from general knowledge. If no document mentions an item, it will not be in the inventory.",
+      "It does not take on requests outside this job. It tells you what it does and stops."
+     ],
+     "before": [
+      {
+       "need": "Access to the agent",
+       "detail": "An administrator sets the agent up in Microsoft 365 Copilot and shares it with you. The setup sheet explains how."
+      },
+      {
+       "need": "Access to the folder",
+       "detail": "The agent can only read locations that you already have access to. Open the SharePoint folder yourself first to check."
+      },
+      {
+       "need": "SharePoint and OneDrive access turned on",
+       "detail": "Your administrator must turn this on for the agent without limiting it to one site. Otherwise it cannot open the folder you paste."
+      },
+      {
+       "need": "File creation turned on",
+       "detail": "The agent needs the capability called code interpreter to create Excel files. If it says it cannot create files, ask your administrator to turn this on."
+      },
+      {
+       "need": "Process flows saved as .vsdx",
+       "detail": "The agent cannot read the old .vsd format. Avoid PDF copies of the flows, because they may have to be read page by page and pages can be missed."
+      },
+      {
+       "need": "The number of files in the folder",
+       "detail": "Count the files yourself, including those in subfolders. The agent will ask you to confirm that it found them all."
+      }
+     ],
+     "inputs": [
+      {
+       "name": "Folder link or attached files",
+       "what": "The place where your documents are. The agent has no built-in folder, so you give it one each time you start a new conversation.",
+       "formats": "SharePoint folder link, file links or files attached in the chat",
+       "required": "Required",
+       "tips": "Subfolders are included. Every readable file in the location is searched, not only the ones listed below."
+      },
+      {
+       "name": "Requirements workbook",
+       "what": "The requirements register. The agent uses one named worksheet in that workbook (your administrator can tell you which), with the capability area in column A and the requirement description in column D. It reads the other worksheets too.",
+       "formats": "Excel (.xlsx)",
+       "required": "Required",
+       "tips": "Keep the word Requirements in the file name. If the worksheet is missing, the agent lists the worksheet names and asks which to use. If the whole workbook is missing, the agent tells you and asks whether to go ahead."
+      },
+      {
+       "name": "Future-state process flows",
+       "what": "The process flow for each capability area. The agent reads every tab, shape, connector label and note, and looks for steps that create, print, mail or send a document.",
+       "formats": "Visio (.vsdx) is best. PDF and Word are also accepted.",
+       "required": "Required",
+       "tips": "One Visio file can hold many flows, one on each tab. You do not need to split it."
+      },
+      {
+       "name": "Claims Readiness Validation document",
+       "what": "A third place where correspondence or fulfillment may be described. The agent reads all of it.",
+       "formats": "Word (.docx), Excel (.xlsx) or PDF",
+       "required": "Optional",
+       "tips": "Keep the words Claims Readiness in the file name so the agent recognises it."
+      },
+      {
+       "name": "Current fulfillment inventory",
+       "what": "The list of correspondence items that exist today. It is used only to match findings to existing items. It is not searched for new findings.",
+       "formats": "Excel (.xlsx), Word (.docx) or PDF",
+       "required": "Optional",
+       "tips": "Keep the words Fulfillment Inventory or Correspondence Inventory in the file name. Do not start the name with fulfillment-inventory, with a hyphen, because the agent uses that name for its own workbooks."
+      },
+      {
+       "name": "Earlier version of this inventory",
+       "what": "A workbook this agent made before. It is used only for comparison and is never searched for findings.",
+       "formats": "Excel (.xlsx)",
+       "required": "Optional",
+       "tips": "You can attach more than one. Say which is the oldest if the file names do not show it."
+      }
+     ],
+     "steps": [
+      {
+       "title": "Start and give the location",
+       "detail": "Open the agent in Copilot and paste the folder link, or attach the files. If you do not give a location, the agent asks for one. If you also ask for the standard search in this message, the agent skips steps 3 and 4 and only checks the files and confirms with you.",
+       "type": "Here is the folder to search: [paste the folder link]"
+      },
+      {
+       "title": "Check the list of files",
+       "detail": "The agent shows a table of every file, its type and whether it could open it. It gives the total and asks if that is every file in the folder. Compare the total with your own count, and attach anything that is missing.",
+       "type": "Yes, that is every file in the folder."
+      },
+      {
+       "title": "Attach an earlier version if you have one",
+       "detail": "The agent asks if you have an earlier version of the inventory to compare with. Attach it, or say that you do not have one. If you use the shortcut in step 1, attach the earlier version with that first message.",
+       "type": "No, this is the first version."
+      },
+      {
+       "title": "Agree what to search for",
+       "detail": "The agent shows the standard search in a few lines and asks if you want to change it. You can keep it, add terms, change the topic or the exclusions, limit it to one capability area or document, or add columns.",
+       "type": "Use the standard search."
+      },
+      {
+       "title": "Confirm the settings",
+       "detail": "The agent repeats the location, the number of files, the terms, the exclusions and the scope, then asks if it should run. Nothing is searched until you agree.",
+       "type": "Yes, run it."
+      },
+      {
+       "title": "Help it finish reading",
+       "detail": "The agent may work through a large set in batches and tell you what is done and what remains. If it cannot load a file in full, it asks you to attach that file. For a file it cannot read by itself, such as some PDFs, it asks how many pages or tabs the file has.",
+       "type": "Carry on until every file is read."
+      },
+      {
+       "title": "Download the workbook",
+       "detail": "The agent returns the Excel file with a short summary: files read, tabs, sheets or pages read, findings for each capability area, how many need validation and anything not read. Read that summary first, then download the file.",
+       "type": ""
+      },
+      {
+       "title": "Run another search if needed",
+       "detail": "Stay in the same conversation. The agent keeps the folder and asks only about what has changed.",
+       "type": "Now search the same folder for reports and extracts and leave out letters."
+      }
+     ],
+     "outputs": [
+      {
+       "file": "fulfillment-inventory-draft.xlsx",
+       "format": "Excel",
+       "purpose": "The draft inventory from a search. If anything was not read, the file is named fulfillment-inventory-draft-INCOMPLETE.xlsx instead.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The title, search topic, date, number of files in the location and number read in full, the search settings, any open questions, and a pointer to each of the other tabs. An incomplete search also shows a warning here listing what was not read."
+        },
+        {
+         "name": "Search scope",
+         "shows": "One row for each file: its type, its status, how many tabs, sheets or pages it has, how many were read, which were not read, how it was read and any note."
+        },
+        {
+         "name": "Findings",
+         "shows": "One row for each item in each place it was found: capability area, potential fulfillment item, brief description, recipient, source document, requirement or process step, source text, current inventory match and whether it needs validation. A Change column comes first when you gave an earlier version."
+        },
+        {
+         "name": "Needs validation",
+         "shows": "Findings a person must confirm, plus unclear mentions such as an email that might count. It gives the reason, the source and who should confirm."
+        },
+        {
+         "name": "Left out",
+         "shows": "Mentions that matched a search term but were left out, with the reason and the source, so you can check the decision."
+        },
+        {
+         "name": "Open questions",
+         "shows": "Only when the agent recorded a question. Questions raised where a source is missing, unreadable, unclear or disagrees with another. Each has a number, the section, the question and an owner if the documents name one."
+        },
+        {
+         "name": "Changes since last run",
+         "shows": "Only when you gave an earlier version. One row for each new, changed or no longer listed item, with the versions compared, what changed and the source text."
+        }
+       ]
+      },
+      {
+       "file": "inventory-changes.xlsx",
+       "format": "Excel",
+       "purpose": "The differences between two or more versions of the inventory, when you ask only what changed and no search is run.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The versions compared, oldest to newest, the date, and the number of new, changed and no longer listed rows between each pair of versions."
+        },
+        {
+         "name": "Changes",
+         "shows": "One row for each difference: the type of change, the versions compared, capability area, item, source document, requirement or process step, what changed and the source text."
+        },
+        {
+         "name": "Latest findings",
+         "shows": "All the findings from the newest version, with a Change column that marks what is new or changed since the version just before it."
+        }
+       ]
+      }
+     ],
+     "reading": [
+      {
+       "title": "Look for INCOMPLETE first",
+       "detail": "If the file name or title contains INCOMPLETE, some of your documents were not read and items may be missing. The Summary tab lists what was missed. Get those parts read before you treat the inventory as a full list."
+      },
+      {
+       "title": "Check Search scope next",
+       "detail": "Make sure every file in your folder has a row. The number under Read should equal the number under Tabs, sheets or pages in the file. The status is Searched, Used for matching only or Not read."
+      },
+      {
+       "title": "Trace each finding to its source",
+       "detail": "Use Source document, Requirement or process step and Source text to find the exact place. For a process flow, the step includes the name of the tab."
+      },
+      {
+       "title": "Read the inventory match carefully",
+       "detail": "An item name means a clear match. Possible: followed by a name means it may be the same item under another name, and a person must decide. None found means no match. Not applicable means no current inventory was read, or the topic is not fulfillment."
+      },
+      {
+       "title": "Work through Needs validation",
+       "detail": "Every finding marked Yes in the Needs validation column also appears on this tab with the reason. Ask the person named under Who should confirm to decide."
+      },
+      {
+       "title": "Challenge what was left out",
+       "detail": "Read the Left out tab and the reasons. If you think something should count, raise it with the product owner or run the search again with different exclusions."
+      },
+      {
+       "title": "Answer the open questions",
+       "detail": "The agent does not guess when documents are silent or disagree. It writes a question instead. Someone who knows the subject needs to answer it."
+      },
+      {
+       "title": "Understand the change colours",
+       "detail": "New rows are green, changed rows are amber and rows no longer listed are grey. A row that is no longer listed is not proof that the item has gone. A person must check why."
+      }
+     ],
+     "rules": [
+      {
+       "rule": "Asks before it searches",
+       "detail": "The agent never searches until you have given a location and confirmed the settings."
+      },
+      {
+       "rule": "Reads everything",
+       "detail": "It aims to read every tab, worksheet and page of every file, including hidden worksheets. It does not rely on a keyword search of the folder."
+      },
+      {
+       "rule": "Says what it did not read",
+       "detail": "It never claims to have read a file, tab, sheet or page that it did not read. An incomplete workbook is always marked."
+      },
+      {
+       "rule": "Uses only your documents",
+       "detail": "It never makes up items, names, numbers or requirements."
+      },
+      {
+       "rule": "Shows the source",
+       "detail": "Every finding names its source document and its location, and quotes the source text. Very long quotes are shortened."
+      },
+      {
+       "rule": "Covers every capability area",
+       "detail": "The standard search looks at all capability areas, not only the one named fulfillment."
+      },
+      {
+       "rule": "Matches by meaning, not name",
+       "detail": "It compares what an item is and who receives it, because the same item often has a different name in the current inventory."
+      },
+      {
+       "rule": "Stays in the location you gave",
+       "detail": "If a folder or file cannot be opened, it tells you which one and asks for another copy. It does not look elsewhere on its own."
+      },
+      {
+       "rule": "Leaves out personal details",
+       "detail": "It is told not to include personal or health information."
+      }
+     ],
+     "examples": [
+      {
+       "situation": "You are new to the agent and want to be guided.",
+       "type": "I want to search a set of documents. Walk me through what you need.",
+       "result": "The agent asks for the folder link first, then takes you through the other questions one at a time. There is no search or file until you confirm."
+      },
+      {
+       "situation": "You own one capability area and want only that part.",
+       "type": "Run the fulfillment search for capability area 8.0 Service only.",
+       "result": "The agent asks for the location if you have not given it and confirms the settings. The workbook covers that area only and says so in the search scope."
+      },
+      {
+       "situation": "You want to search for something other than correspondence.",
+       "type": "Search this SharePoint folder for every mention of reports and extracts and leave out letters: [paste the folder link]",
+       "result": "After you confirm, you get the same workbook layout with your terms and exclusions recorded. The item column is named after your topic, and the inventory match shows Not applicable."
+      },
+      {
+       "situation": "The documents have been updated since the last inventory.",
+       "type": "Run the standard search again on the same folder and show what changed. I have attached the earlier inventory.",
+       "result": "You get a new inventory with a Change column on the Findings tab and a Changes since last run tab with coloured rows."
+      },
+      {
+       "situation": "You have several versions and do not need a new search.",
+       "type": "Here are two versions of the inventory. Show me what changed.",
+       "result": "The agent returns inventory-changes.xlsx and tells you how many rows are new, changed and no longer listed. It asks which version is the oldest if that is not clear."
+      }
+     ],
+     "options": [
+      {
+       "name": "Add search terms",
+       "detail": "Your terms are added to the standard list.",
+       "type": "Use the standard search and also look for brochure and leaflet."
+      },
+      {
+       "name": "Change the topic",
+       "detail": "Your terms replace the standard list. The workbook layout stays the same.",
+       "type": "Search for every mention of reports and extracts instead."
+      },
+      {
+       "name": "Change what is left out",
+       "detail": "Your list is used in place of the standard exclusions.",
+       "type": "Leave out ID cards and data extracts only."
+      },
+      {
+       "name": "Limit the search",
+       "detail": "You can limit the search to one capability area or one document.",
+       "type": "Search only the requirements workbook."
+      },
+      {
+       "name": "Add columns",
+       "detail": "Extra columns go to the right of the Findings table. The source columns always stay.",
+       "type": "Add a column to the findings for how the item is sent."
+      },
+      {
+       "name": "See the standard search",
+       "detail": "Ask what the agent looks for before you begin.",
+       "type": "What do I need to give you, and what does the standard search look for?"
+      }
+     ],
+     "trouble": [
+      {
+       "problem": "The agent cannot open your folder.",
+       "cause": "You may not have access to it, or the agent may be limited to one site.",
+       "fix": "Check that you can open the folder yourself. If you can, ask your administrator to check the folder access section of the setup sheet, or attach the files in the chat."
+      },
+      {
+       "problem": "The number of files is lower than your own count.",
+       "cause": "Some files did not load from the folder.",
+       "fix": "Tell the agent which files are missing and attach them before you agree to the search."
+      },
+      {
+       "problem": "The file name contains INCOMPLETE.",
+       "cause": "At least one file, tab, sheet or page was not read, or you asked for the workbook before reading was finished.",
+       "fix": "Look at the Summary and Search scope tabs to see what was missed. Attach those files in the chat and ask the agent to finish reading and build the workbook again."
+      },
+      {
+       "problem": "A file is shown as not read.",
+       "cause": "It may be in an old format, such as .vsd, .doc, .xls or .ppt, or it may be damaged, protected or a type the agent cannot read.",
+       "fix": "Save it in the current format, such as .vsdx, .docx, .xlsx or .pptx, and attach the new copy."
+      },
+      {
+       "problem": "The agent asks how many pages a PDF has.",
+       "cause": "It could not read the PDF by itself, so it has to read it in batches of about 10 pages.",
+       "fix": "Give the page count and check that it reaches the last page. For a process flow, attach the .vsdx file instead. For a scan, give it the original or a PDF that contains text."
+      },
+      {
+       "problem": "The agent says a tab or page has no text.",
+       "cause": "That part may be a picture.",
+       "fix": "Look at it yourself. Tell the agent whether it holds anything to search, and supply a version with text if it does."
+      },
+      {
+       "problem": "Your current inventory was not used for matching.",
+       "cause": "The agent may not have recognised it, or may have taken it for one of its own earlier workbooks because the name starts with fulfillment-inventory.",
+       "fix": "Rename the file so that it contains the words Current Fulfillment Inventory, attach it and tell the agent to use it for matching."
+      },
+      {
+       "problem": "The agent cannot compare your earlier version.",
+       "cause": "The file has no findings table with the Capability area, Source document and Source text columns.",
+       "fix": "Attach an Excel inventory that this agent made, with those column headings unchanged."
+      },
+      {
+       "problem": "You get a web page or tables in the chat, not an Excel file.",
+       "cause": "The agent could not create an Excel file in your set-up.",
+       "fix": "Use what it gave you for now. Ask your administrator to check that the code interpreter capability is turned on, then try again."
+      }
+     ],
+     "limits": [
+      "The inventory is only as complete as the documents you supply and the parts that were read.",
+      "The agent cannot read old Office and Visio formats, and it may not be able to read a PDF by itself. Scanned pictures with no text cannot be searched as they are.",
+      "The counts of what was read are partly the agent's own record, so check the Search scope tab against your folder.",
+      "The comparison matches rows by source document and source text. A reworded item name or description is not reported as a change.",
+      "A row counts as changed only when its capability area, recipient, source document, current inventory match or needs validation value is different.",
+      "Comparing a full search with a search of one capability area will show the other areas as no longer listed, so compare versions with the same scope.",
+      "The setup sheet lists test prompts for your administrator to run with real sample files. It does not record any test results, so check your first workbooks with extra care."
+     ],
+     "checklist": [
+      "The file name and title do not contain INCOMPLETE, or I know exactly what was missed.",
+      "Every file in my folder has a row on the Search scope tab.",
+      "The number read equals the number in the file for every searched file.",
+      "The search terms, exclusions and scope are the ones I agreed.",
+      "I have checked a sample of findings against the source documents.",
+      "Every item on the Needs validation tab has someone to confirm it.",
+      "I have read the Left out tab and agree with the reasons.",
+      "Every open question and every row no longer listed has been followed up."
+     ],
+     "afterwards": [
+      "Send each product owner the findings for their capability area and ask them to confirm or correct them. The agent does not send anything for you.",
+      "Get answers to the open questions and the items that need validation.",
+      "If documents are missing or out of date, update the folder and run the search again.",
+      "Keep a copy of each version of the workbook, so you can give it to the agent next time and see what changed."
+     ],
+     "setupFile": "kit/agent-setup.md",
+     "adminFiles": [],
+     "glossary": [
+      {
+       "term": "Fulfillment",
+       "meaning": "Producing and sending letters, notices, forms and other documents to people."
+      },
+      {
+       "term": "Capability area",
+       "meaning": "A numbered business area used to group the requirements and process flows, for example 12.0 Fulfillment."
+      },
+      {
+       "term": "Potential fulfillment item",
+       "meaning": "A letter, notice or other document that your files mention and that a person has not yet confirmed."
+      },
+      {
+       "term": "Current inventory match",
+       "meaning": "The item in today's fulfillment inventory that appears to be the same as the finding."
+      },
+      {
+       "term": "Needs validation",
+       "meaning": "A flag that a person must confirm the finding before it is relied on."
+      },
+      {
+       "term": "Not stated",
+       "meaning": "The document did not show a capability area for the item."
+      },
+      {
+       "term": "Search scope",
+       "meaning": "The record of which files were searched and how much of each one was read."
+      },
+      {
+       "term": "No longer listed",
+       "meaning": "The row was in the earlier version but not in the later one. Someone needs to check why."
+      }
+     ],
+     "kitNote": "The agent's kit is not part of this project, so the set-up files are not listed here. Ask your administrator for them. System names in this guide have been made general."
+    }
+   },
+   {
+    "id": "AGT-02",
+    "folder": "requirements-to-stories",
+    "fileBase": "../../guides/",
+    "httpBase": "/guides/",
+    "note": "The agent's kit is not part of this project, so the set-up files are not listed here. Ask your administrator for them. System names in this guide have been made general.",
+    "files": [
+     {
+      "file": "requirements-to-jira-stories-user-guide.pdf",
+      "what": "The user guide, laid out for printing."
+     },
+     {
+      "file": "requirements-to-jira-stories-user-guide.md",
+      "what": "The user guide as plain text."
+     }
+    ],
+    "guide": {
+     "id": "AGT-02",
+     "name": "Requirements to Jira Stories",
+     "tagline": "Turns a requirements spreadsheet into a draft set of Jira stories, each one traced back to the requirement it came from.",
+     "audience": "Product owners, business analysts, project managers and development leads who prepare stories for a grooming session.",
+     "summary": [
+      "This agent reads your requirements spreadsheet and drafts a Jira hierarchy for one requirement area at a time. The hierarchy runs from the initiative, to the parent epic, to the epic, to the stories.",
+      "You give it a folder link or attached files, and the number or name of the requirement area. It shows you what it found, asks for anything missing, and shows you which spreadsheet columns it will use before it drafts.",
+      "You get back three files: an Excel workbook, a CSV upload file for Jira, and a Word review report. All three are built from the same set of stories, so they match each other when you receive them.",
+      "The result is a first draft. A product owner must review the stories, answer the open questions and confirm each proposed split before anything is loaded into Jira."
+     ],
+     "useWhen": [
+      "You have a requirements spreadsheet and need draft stories for one requirement area.",
+      "You want a first draft ready before a grooming session.",
+      "You need to show which requirement each story came from, and which requirements have no story.",
+      "You want a file laid out for the Jira import screen.",
+      "You already have stories written by hand and want them placed in the same hierarchy and upload layout.",
+      "You want to see how one requirement could be broken into stories before you ask for any files."
+     ],
+     "notFor": [
+      "It does not load anything into Jira, and it cannot read what is already in Jira.",
+      "It does not replace the grooming session or the product owner's decisions.",
+      "It does not draft stories without a requirements spreadsheet.",
+      "It does not invent missing limits, dates, owners or systems. It raises an open question instead.",
+      "It does not add QA or UAT subtasks."
+     ],
+     "before": [
+      {
+       "need": "Access to the agent",
+       "detail": "Your administrator creates the agent in Microsoft 365 Copilot and shares it with you. The setup steps are in a separate setup sheet."
+      },
+      {
+       "need": "Code interpreter turned on",
+       "detail": "An administrator must turn this on for the agent. The agent needs it to read the spreadsheet and build the files."
+      },
+      {
+       "need": "SharePoint and OneDrive turned on",
+       "detail": "An administrator must turn this on so the agent can open your folder. It should not be limited to one site or folder, because the agent also looks elsewhere for missing documents and asks before it uses them."
+      },
+      {
+       "need": "Requirements spreadsheet",
+       "detail": "Have it ready as an Excel or CSV file, in a folder or as an attachment. This is the only document the agent cannot work without."
+      },
+      {
+       "need": "Requirement area",
+       "detail": "Know the number or name of the area you want, for example 2.1. If you are not sure, the agent can list the areas with their row counts."
+      },
+      {
+       "need": "Supporting documents",
+       "detail": "Put any hierarchy example, requirement trace, story template, Jira upload layout, process flows and existing stories in the same folder. Save a PDF copy of any Visio file."
+      }
+     ],
+     "inputs": [
+      {
+       "name": "Requirements spreadsheet",
+       "what": "The list of requirements, one row for each, with the requirement text and columns for the capability, area or number.",
+       "formats": "Excel (.xlsx) or CSV",
+       "required": "Required",
+       "tips": "Filters and hidden columns can stay as they are. The agent reads every row and column."
+      },
+      {
+       "name": "Hierarchy example",
+       "what": "A worked example of one requirement area that shows which spreadsheet column supplies each level.",
+       "formats": "Excel, Word or PDF",
+       "required": "Optional",
+       "tips": "Without it, the agent proposes which columns to use and waits for you to confirm."
+      },
+      {
+       "name": "Requirement trace",
+       "what": "The source, the reference and the original requirement for each row, and whether it is new or existing.",
+       "formats": "Excel",
+       "required": "Optional",
+       "tips": "Without it, the trace columns for source, reference and new or existing are left empty."
+      },
+      {
+       "name": "Story template",
+       "what": "The list of fields your team expects in a story.",
+       "formats": "Excel, CSV or Word",
+       "required": "Optional",
+       "tips": "Extra fields in your template become extra columns on the Stories tab."
+      },
+      {
+       "name": "Jira upload layout",
+       "what": "The column names and issue type names your Jira import expects.",
+       "formats": "Excel, CSV or Word",
+       "required": "Optional",
+       "tips": "Without it, the upload file uses a default set of columns."
+      },
+      {
+       "name": "Process flows",
+       "what": "The flow of steps between people and systems for the area.",
+       "formats": "Excel, Word, PDF or Visio",
+       "required": "Optional",
+       "tips": "Save a PDF copy of any Visio file. Without a flow, stories are split from the requirement text alone."
+      },
+      {
+       "name": "Stories already written by hand",
+       "what": "Existing stories, with a title and description, that you want carried over.",
+       "formats": "Excel, Word or PDF",
+       "required": "Optional",
+       "tips": "The agent keeps the writer's own words and marks these stories as existing."
+      }
+     ],
+     "steps": [
+      {
+       "title": "Gather your documents",
+       "detail": "Put the requirements spreadsheet and any supporting documents in one SharePoint or OneDrive folder, or have them ready to attach. You can add more files at any point.",
+       "type": ""
+      },
+      {
+       "title": "Ask for the stories",
+       "detail": "Open the agent in Copilot, name one requirement area, and give the folder link or attach the files. If you leave out the area, the agent lists the areas it found with their row counts and asks which one you want.",
+       "type": "Create Jira stories for 2.1 from the documents in this folder: [paste the folder link]"
+      },
+      {
+       "title": "Check the list of files",
+       "detail": "The agent shows a table of each file, what it is, where it came from and whether it is used. If it finds a likely missing document elsewhere, it gives the name, location and date and waits for your yes, because it may be the wrong version.",
+       "type": "Yes, use that file."
+      },
+      {
+       "title": "Supply or skip missing documents",
+       "detail": "The agent asks once, in one message, for everything still missing, and says what the draft loses without it. Add the file, attach it, or tell the agent to carry on. It cannot carry on without the requirements spreadsheet.",
+       "type": "continue without"
+      },
+      {
+       "title": "Confirm the columns and rows",
+       "detail": "The agent shows the sheet it will use, how many rows are in scope, and which column supplies each level. If it proposed the columns itself, it waits for you to confirm. Correct anything that is wrong now, because the whole draft depends on it.",
+       "type": "The columns are correct. Please go ahead."
+      },
+      {
+       "title": "Answer the subtasks question",
+       "detail": "The agent asks once whether you want subtasks. The default is no. If you say yes, they are listed separately as proposals.",
+       "type": "No subtasks."
+      },
+      {
+       "title": "Download the three files",
+       "detail": "The agent replies with a download link for each file and a short summary. The summary gives the counts, the documents that were missing, and whether the upload file uses the default columns. Save all three files.",
+       "type": ""
+      },
+      {
+       "title": "Send answers back",
+       "detail": "When you have answers to the open questions, or another document, give them to the agent and it builds the files again. Story IDs and question IDs that already exist stay the same.",
+       "type": "The answer to Q-01 is [your answer]. Please update the stories and build the files again."
+      }
+     ],
+     "outputs": [
+      {
+       "file": "<short-name>-jira-stories.xlsx",
+       "format": "Excel",
+       "purpose": "The full working draft, with every story, its source requirement and what is still open.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "The scope, the sources, the draft status, and counts of epics, stories, proposed splits, rows with no story, open questions and missing documents."
+        },
+        {
+         "name": "Hierarchy",
+         "shows": "One row for each story, with its parent initiative, parent epic, epic, story ID and title."
+        },
+        {
+         "name": "Stories",
+         "shows": "Each story in full: description, acceptance criteria, exceptions, expected outcome, work type, origin, what it depends on, source rows, notes, and an empty Jira key column. Extra fields from your story template also appear here."
+        },
+        {
+         "name": "Requirement trace",
+         "shows": "One row for each story and source row, with the original requirement text, source, reference, a new or existing flag, the sheet row number and an empty Jira key column."
+        },
+        {
+         "name": "Coverage",
+         "shows": "Every requirement row in scope, the stories that cover it, a status of Covered or No story, and the reason when there is no story."
+        },
+        {
+         "name": "Jira upload",
+         "shows": "The same rows as the CSV upload file."
+        },
+        {
+         "name": "Proposed subtasks",
+         "shows": "Suggested subtasks for each story. This tab appears only when you asked for subtasks and some were proposed."
+        },
+        {
+         "name": "Open questions",
+         "shows": "Each question with its ID, what it affects, who can answer, and an empty Answer column. This tab appears only when there are open questions."
+        },
+        {
+         "name": "Documents",
+         "shows": "Each document, how it was used, its status, and the effect on the draft if it was missing or could not be read."
+        }
+       ]
+      },
+      {
+       "file": "<short-name>-jira-upload.csv",
+       "format": "CSV",
+       "purpose": "The file for the Jira import screen, to be used only after the review.",
+       "parts": [
+        {
+         "name": "Row order",
+         "shows": "One row for each issue: the initiative first, then each parent epic, each epic and each story. Each row has a running number and names its parent by that number."
+        },
+        {
+         "name": "Default columns",
+         "shows": "Issue ID, Issue Type, Summary, Description, Acceptance Criteria, Parent ID and Labels. If you supplied an upload layout, the file uses your columns instead."
+        }
+       ]
+      },
+      {
+       "file": "<short-name>-story-review.docx",
+       "format": "Word",
+       "purpose": "A readable report for the product owner to review the draft.",
+       "parts": [
+        {
+         "name": "Summary",
+         "shows": "What was read, the counts, and the review that is needed."
+        },
+        {
+         "name": "Hierarchy",
+         "shows": "A diagram from the initiative down to the epics."
+        },
+        {
+         "name": "Epic (one section for each epic)",
+         "shows": "The list of stories in the epic, then each story with its description, acceptance criteria, exceptions, expected outcome, work type, origin and source rows. The heading carries the epic number and name."
+        },
+        {
+         "name": "Proposed splits to confirm",
+         "shows": "Each story that came from dividing a requirement, with the reason. This section appears only when there are proposed splits."
+        },
+        {
+         "name": "Coverage",
+         "shows": "How many requirement rows have at least one story, and a list of any rows with none and why."
+        },
+        {
+         "name": "Open questions",
+         "shows": "Each question, what it affects, who can answer, and space for the answer. This section appears only when there are open questions."
+        },
+        {
+         "name": "Documents",
+         "shows": "The documents used, and the ones that were missing, with the effect on the draft."
+        },
+        {
+         "name": "Loading into Jira",
+         "shows": "Short steps for using the upload file after the review."
+        }
+       ]
+      }
+     ],
+     "reading": [
+      {
+       "title": "Start with the counts",
+       "detail": "Open the Word report or the Summary tab and look at the counts. Check that the number of requirement rows in scope matches what you expect from your spreadsheet."
+      },
+      {
+       "title": "Look at rows with no story",
+       "detail": "On the Coverage tab, filter Status to No story and read the Reason. A row should have no story only because the spreadsheet marks it out of scope, deferred or owned elsewhere, or because it repeats another row. A person decides whether that reason is right."
+      },
+      {
+       "title": "Check the Origin of each story",
+       "detail": "Stated means the row describes one piece of work and the story follows it. Proposed split means the agent divided a requirement or took the split from a process flow. Existing story means it was carried over from stories written by hand."
+      },
+      {
+       "title": "Decide on each proposed split",
+       "detail": "Read the reason in the Notes column or in the Proposed splits to confirm section. The product owner decides whether to keep the stories separate."
+      },
+      {
+       "title": "Check the Work type",
+       "detail": "Development means something must be built or changed. Configuration means set up within an existing product. Upstream means another team or system must deliver it. To be confirmed means the documents do not say, and an open question should be listed."
+      },
+      {
+       "title": "Work through the open questions",
+       "detail": "Look for the words To be confirmed followed by an ID such as Q-01 in a story. Find the same ID in Open questions to see what is needed and which role can answer."
+      },
+      {
+       "title": "Compare stories with their source",
+       "detail": "Use the Requirement trace tab to read each story next to the original requirement text. The Sheet row number takes you back to the exact row in your spreadsheet."
+      },
+      {
+       "title": "Read the Documents list",
+       "detail": "Used means the document fed the draft. Example only means it was used as an example. Not found and Not read mean the draft was made without it, and the last column says what that changed."
+      }
+     ],
+     "rules": [
+      {
+       "rule": "Nothing invented",
+       "detail": "The agent uses only the folder documents, your attachments and files you confirmed. It never makes up requirements, systems, limits, dates, names or identifiers."
+      },
+      {
+       "rule": "Exact copies",
+       "detail": "Requirement numbers, requirement text and source references are copied exactly as they appear."
+      },
+      {
+       "rule": "Every row read",
+       "detail": "The agent reads every row of the sheet, including filtered rows and hidden columns. It never works from a sample."
+      },
+      {
+       "rule": "Every row accounted for",
+       "detail": "Each requirement row in scope ends with at least one story, or with a stated reason why it has none."
+      },
+      {
+       "rule": "Ask before using other files",
+       "detail": "The agent never uses a file from outside your folder or attachments until you say yes."
+      },
+      {
+       "rule": "Gaps become questions",
+       "detail": "When the documents are silent or disagree, the agent records an open question. It does not fill the gap itself."
+      },
+      {
+       "rule": "Existing stories are respected",
+       "detail": "Stories written by hand keep their own words. The agent may add the requirement number to the front of the title, but it never writes acceptance criteria for them."
+      },
+      {
+       "rule": "Honest about unread files",
+       "detail": "The agent never claims to have read a file it could not open. It says so and asks for another copy."
+      },
+      {
+       "rule": "No personal information",
+       "detail": "The agent leaves out personal or health information found in the documents."
+      },
+      {
+       "rule": "No loading into Jira",
+       "detail": "The agent has no connection to Jira. A person does the import after the review."
+      }
+     ],
+     "examples": [
+      {
+       "situation": "Your documents are in a shared folder.",
+       "type": "Create Jira stories for 2.1 from the documents in this folder: [paste the folder link]",
+       "result": "A list of files and the columns the agent will use, then the workbook, the upload file and the review report. Every story title starts with 2.1."
+      },
+      {
+       "situation": "You only have the spreadsheet to hand.",
+       "type": "Create Jira stories for 2.1 from the spreadsheet I have attached.",
+       "result": "The agent looks for the missing supporting documents, asks once for the rest, then drafts from the spreadsheet if you tell it to continue without them."
+      },
+      {
+       "situation": "You want to see one requirement broken down first.",
+       "type": "Break requirement 2.1 into stories and show me the result before you build the files.",
+       "result": "The stories appear as a table in the chat. No files are built until you ask."
+      },
+      {
+       "situation": "Your team has already written some stories.",
+       "type": "Put the stories we already wrote by hand into the same hierarchy and upload layout. They are in this folder: [paste the folder link]",
+       "result": "Your stories come back in their own words, placed in the hierarchy and marked as Existing story, with an open question for any that have no acceptance criteria."
+      },
+      {
+       "situation": "You are not sure what to prepare.",
+       "type": "What documents do you need to create Jira stories from our requirements?",
+       "result": "The agent explains which documents it needs and which ones help."
+      }
+     ],
+     "options": [
+      {
+       "name": "See the result first",
+       "detail": "Ask to see the stories in the chat before any files are built.",
+       "type": "Show me the stories for 2.1 in the chat first. Do not build the files yet."
+      },
+      {
+       "name": "Add subtasks",
+       "detail": "Ask for proposed subtasks. They appear on their own tab in the workbook and are not in the upload file. QA and UAT subtasks are never included.",
+       "type": "Yes, please propose subtasks for these stories."
+      },
+      {
+       "name": "Use your own upload columns",
+       "detail": "Supply a file with the column names and issue type names your Jira expects. The upload file then follows that layout.",
+       "type": "Use the attached Jira upload layout for the upload file."
+      },
+      {
+       "name": "Use your own story fields",
+       "detail": "Supply your story template. Extra fields are added as columns on the Stories tab.",
+       "type": "Use the attached story template for the story fields."
+      },
+      {
+       "name": "List the areas",
+       "detail": "Ask which requirement areas are in the spreadsheet if you do not know the number.",
+       "type": "Which requirement areas are in the attached spreadsheet, and how many rows does each have?"
+      }
+     ],
+     "trouble": [
+      {
+       "problem": "The agent asks for a folder or a spreadsheet and produces nothing.",
+       "cause": "You gave no folder or attachment, the folder could not be opened, or there was no requirements spreadsheet in it.",
+       "fix": "Paste the folder link again, or attach the spreadsheet to the chat."
+      },
+      {
+       "problem": "The agent asks which area you want.",
+       "cause": "Your message did not name a requirement area. The agent works on one area at a time.",
+       "fix": "Choose one from the list it shows and reply with its number or name."
+      },
+      {
+       "problem": "The agent says it cannot open a file.",
+       "cause": "The file cannot be read in its current form.",
+       "fix": "For the requirements spreadsheet, supply an .xlsx or .csv copy. For other documents, supply a PDF or Excel copy."
+      },
+      {
+       "problem": "The number of rows in scope looks wrong.",
+       "cause": "The agent may be using the wrong sheet, heading row or column. The count can also be higher than you see on screen, because filtered rows are included.",
+       "fix": "Tell the agent which sheet, heading row and column to use, and check the count again before it drafts."
+      },
+      {
+       "problem": "The source, reference or new or existing columns are empty.",
+       "cause": "The agent did not find that information in the documents.",
+       "fix": "Supply the requirement trace and ask the agent to build the files again."
+      },
+      {
+       "problem": "The upload file columns do not match your Jira.",
+       "cause": "No upload layout was supplied, so the default columns were used.",
+       "fix": "Match the columns in the Jira import screen, or supply your upload layout and ask the agent to build the files again."
+      },
+      {
+       "problem": "You received a web page (HTML) file in place of the Excel or Word file.",
+       "cause": "The agent could not make that file type at the time, so it gave you the same content as a web page file.",
+       "fix": "Open the HTML file in a browser and use it for the review. The agent tells you why it was given."
+      },
+      {
+       "problem": "The stories appear as tables in the chat and there are no files.",
+       "cause": "You asked to see the result first, or the agent could not build files.",
+       "fix": "Ask the agent to build the files. If it says it cannot, ask your administrator to check that Code interpreter is turned on."
+      },
+      {
+       "problem": "Only some of the epics are in the files.",
+       "cause": "The area was too large for one reply, so the agent built the first epic and named the ones that remain.",
+       "fix": "Ask the agent to carry on with the epics it listed."
+      }
+     ],
+     "limits": [
+      "The agent does not connect to Jira. It cannot load stories or read existing issues.",
+      "The upload file has not been tested against your Jira site. You match the columns in the import screen, and you need to check how your Jira links the levels above epic.",
+      "The agent works on one requirement area at a time, and a very large area may need more than one reply.",
+      "The Story IDs, such as 2.1-S01, are placeholders. Jira gives each issue its own key when you import.",
+      "The default upload columns do not include exceptions, expected outcome or work type. Those stay in the workbook and the review report.",
+      "Changes you make by hand on the Stories tab do not change the separate upload file."
+     ],
+     "checklist": [
+      "The number of requirement rows in scope matches the spreadsheet.",
+      "Every row marked No story has a reason you agree with.",
+      "Each proposed split is confirmed or changed.",
+      "Every open question is answered, or someone has been asked to answer it.",
+      "No story you plan to upload still says To be confirmed without a reason.",
+      "The acceptance criteria match the original requirement text and can be tested.",
+      "The Documents list shows nothing missing that would change the stories.",
+      "The upload file holds the final, corrected wording and its columns suit your Jira."
+     ],
+     "afterwards": [
+      "Share the Word report with the product owner and use it in the grooming session.",
+      "Give the agent the answers and ask it to build the files again, so that all three files stay in step. If you correct the Stories tab by hand, make the same change in the upload file.",
+      "When the product owner has approved the draft, a person imports the upload file into Jira and matches the columns in the import screen.",
+      "After the import, enter the key Jira gave each story in the Jira key column of the Stories and Requirement trace tabs, so each story can still be traced to its requirement."
+     ],
+     "setupFile": "kit/agent-setup.md",
+     "adminFiles": [],
+     "glossary": [
+      {
+       "term": "Initiative",
+       "meaning": "The top level of the hierarchy, which is the whole programme of work."
+      },
+      {
+       "term": "Parent epic",
+       "meaning": "The capability that a group of requirement areas belongs to, for example 2.0."
+      },
+      {
+       "term": "Epic (feature)",
+       "meaning": "One requirement area, for example 2.1. It takes its number from the requirements spreadsheet."
+      },
+      {
+       "term": "Story",
+       "meaning": "One piece of work that a single team can deliver and that can be checked on its own."
+      },
+      {
+       "term": "Acceptance criteria",
+       "meaning": "Short statements that a tester can mark as met or not met."
+      },
+      {
+       "term": "Proposed split",
+       "meaning": "A story made by dividing a requirement into separate pieces of work, which a person needs to confirm."
+      },
+      {
+       "term": "Source rows",
+       "meaning": "The row numbers in your requirements spreadsheet that a story came from."
+      },
+      {
+       "term": "Jira key",
+       "meaning": "The identifier Jira gives an issue when it is imported. The column is empty until you fill it in."
+      }
+     ],
+     "kitNote": "The agent's kit is not part of this project, so the set-up files are not listed here. Ask your administrator for them. System names in this guide have been made general."
+    }
+   },
+   {
+    "id": "AGT-03",
+    "folder": "tech-spec-drafter",
+    "fileBase": "../../guides/",
+    "httpBase": "/guides/",
+    "note": "The agent's kit is not part of this project, so the set-up files are not listed here. Ask your administrator for them. System names in this guide have been made general.",
+    "files": [
+     {
+      "file": "tech-spec-drafter-user-guide.pdf",
+      "what": "The user guide, laid out for printing."
+     },
+     {
+      "file": "tech-spec-drafter-user-guide.md",
+      "what": "The user guide as plain text."
+     }
+    ],
+    "guide": {
+     "id": "AGT-03",
+     "name": "Tech Spec Drafter",
+     "tagline": "Drafts a new-system technical specification from the documents you give it, and lists the open questions that block the work.",
+     "audience": "Developers on the team who draft and review technical specifications.",
+     "summary": [
+      "The agent helps the development team turn an existing specification into a first draft for the new system. It reads the documents in one SharePoint or OneDrive folder, the files you attach in the chat, or both.",
+      "You give it the current-system technical specification, the new-system file layout and the requirements for the same interface. You can add a finished new-system specification as an example of the depth and wording you want.",
+      "You get back two Word files. The first is the draft specification, in the same section order as the current-system one. The second lists only the questions that stop a developer from building or testing, with an empty Answer column to fill in. You also get an editable copy of each flow diagram.",
+      "Both files are drafts. A developer must review them before anything is sent out."
+     ],
+     "useWhen": [
+      "You have a current-system specification for an interface and need the new-system version of it.",
+      "You have a new file layout or a set of requirements and want to see what they change in the existing specification.",
+      "You need a list of blocking questions to send to the people who can answer them.",
+      "You want each rule and change traced back to a requirement number and a source document.",
+      "You have received new or corrected documents and want both drafts brought up to date."
+     ],
+     "notFor": [
+      "It does not approve a specification or send it to anyone. A developer reviews both files first.",
+      "It does not draft several interfaces at once. It writes one specification per run.",
+      "It does not fill gaps with guesses. Where the documents are silent, it raises a question instead.",
+      "It cannot edit or create Visio files. It draws each diagram new, as a picture and as a separate file that opens in Visio.",
+      "It does not take on requests outside this job. It says what it does and stops."
+     ],
+     "before": [
+      {
+       "need": "The agent in Copilot",
+       "detail": "An administrator sets up the agent and shares it with you. The steps are in the setup sheet named at the end of this guide."
+      },
+      {
+       "need": "Document creation turned on",
+       "detail": "Your administrator must turn on the setting called Code interpreter. Without it the agent cannot build the Word files."
+      },
+      {
+       "need": "SharePoint and OneDrive turned on",
+       "detail": "Your administrator must add SharePoint and OneDrive as a knowledge source, not limited to one site. This lets the agent open the folder you name."
+      },
+      {
+       "need": "Access to the folder",
+       "detail": "The agent only reaches folders you already have access to. Check that you can open the folder yourself, or attach the files instead."
+      },
+      {
+       "need": "One folder for one interface",
+       "detail": "Put the documents for one interface together. If the folder holds specifications for more than one interface, the agent asks which one you want."
+      },
+      {
+       "need": "PDF copies of flows",
+       "detail": "Save a PDF copy of each Visio flow in the folder. The agent may not be able to read Visio files."
+      }
+     ],
+     "inputs": [
+      {
+       "name": "Current-system technical specification",
+       "what": "The existing specification for the same interface or process. Its sections and their order become the template for the new document.",
+       "formats": "Word or PDF",
+       "required": "Required",
+       "tips": "If you do not have one, the agent stops and asks. You can then add it, attach it, or tell the agent to go ahead with the standard section order."
+      },
+      {
+       "name": "new-system file layout",
+       "what": "The record layout for the new-system file, or a workbook that compares current and new-system fields. The agent relies on it for field names, types and lengths.",
+       "formats": "Excel, Word or PDF",
+       "required": "One of these",
+       "tips": "You need the layout or the requirements, and both is better. With neither, the agent stops because it has nothing to update the specification with."
+      },
+      {
+       "name": "Requirements",
+       "what": "The business or functional requirements for the same area. The agent relies on them for rules and behaviour.",
+       "formats": "Word, Excel or PDF",
+       "required": "One of these",
+       "tips": "Use a version that shows requirement numbers, such as 2.1. The agent uses the numbers to link rules, changes and the trace table."
+      },
+      {
+       "name": "Finished example",
+       "what": "A new-system specification already written by hand. The agent uses it for depth and wording only, never for facts.",
+       "formats": "Word or PDF",
+       "required": "Optional",
+       "tips": "Check that the table of files shows it as the example, because the agent takes no facts from it."
+      },
+      {
+       "name": "Supporting documents",
+       "what": "Flows, sample files, meeting notes and readiness documents. The agent reads them as supporting sources.",
+       "formats": "Files the agent can read. Give flows as PDF.",
+       "required": "Optional",
+       "tips": "A point left undecided in meeting notes becomes an open question. Values from real records in sample files are not copied into the draft."
+      }
+     ],
+     "steps": [
+      {
+       "title": "Gather the documents",
+       "detail": "Put the current-system specification, the new-system layout and the requirements for one interface in a SharePoint or OneDrive folder. Add a finished example and PDF copies of any flows if you have them. You can attach files in the chat instead, or use a folder and attachments together.",
+       "type": ""
+      },
+      {
+       "title": "Ask for the draft",
+       "detail": "Open the agent in Copilot, type your request and paste the folder link in place of the words in brackets. If you give no folder and no files, the agent asks for them and waits.",
+       "type": "Draft the new-system technical specification from the documents in this folder: <paste the folder link or path>"
+      },
+      {
+       "title": "Check the list of files",
+       "detail": "The agent shows a short table of each file, where it came from and what it will be used as. It then carries on without waiting for you to confirm. Read the table to see that each file is being used as you expect.",
+       "type": ""
+      },
+      {
+       "title": "Answer any question it asks",
+       "detail": "The agent stops and asks if the current-system specification is missing, or if the folder covers more than one interface. It also stops if there is no layout and no requirements. If it cannot read one file, it asks for a PDF copy and carries on with the rest.",
+       "type": "Go ahead with the standard section order."
+      },
+      {
+       "title": "Download the files",
+       "detail": "The agent gives a download link for the draft specification, the blocking questions and each diagram copy. It adds a short summary with the files used, the sections waiting on an answer, the number of open questions and the three most important road blockers.",
+       "type": ""
+      },
+      {
+       "title": "Review the draft",
+       "detail": "Read the draft against the source documents. Start with the yellow boxes and Appendix A. The reading section of this guide explains what each mark means.",
+       "type": ""
+      },
+      {
+       "title": "Collect the answers",
+       "detail": "After your review, send the blocking questions file to the people named in the Who can answer column. They write in the Answer column, or reply with the question ID and the answer.",
+       "type": ""
+      },
+      {
+       "title": "Update both drafts",
+       "detail": "Attach the answered file and any new documents in the same chat. The agent reads them, says what each will be used as, and builds both files again. Question IDs stay the same, and questions that the new files answer are closed.",
+       "type": "I have attached the answered blocking questions file. Please read it and update both documents."
+      }
+     ],
+     "outputs": [
+      {
+       "file": "<short-name>-tech-spec-draft.docx",
+       "format": "Word",
+       "purpose": "The draft new-system specification, in the section order of the current-system specification.",
+       "parts": [
+        {
+         "name": "Title block",
+         "shows": "The interface or process, source folder, files it was prepared from, template, version, status, reviewer and date."
+        },
+        {
+         "name": "Sections from the current-system specification",
+         "shows": "Every section of your current-system specification, in the same order and rewritten for the new system. The section names depend on your document. Typical ones are Purpose and scope, Definitions, File flow, File details, File layout, Business rules and Error handling."
+        },
+        {
+         "name": "Added sections",
+         "shows": "Extra sections, only where the documents cover a topic and your current-system specification has no section for it."
+        },
+        {
+         "name": "Appendix A: Changes from the current-system specification",
+         "shows": "One row per change: the section, what current-system says, what new-system needs, the requirement number and the source."
+        },
+        {
+         "name": "Appendix B: Layout comparison",
+         "shows": "One row per field in either layout, with the the current system and new-system details and whether it is New, Removed, Changed or Same. It is left out when there is no layout to compare."
+        },
+        {
+         "name": "Appendix C: Requirements trace",
+         "shows": "One row per requirement for this interface, with a summary, the section that covers it and a status."
+        },
+        {
+         "name": "Appendix D: Effects on current-system processing",
+         "shows": "Any effect on current-system processing that the documents state. If they state none, it says so and raises a question."
+        },
+        {
+         "name": "Open questions",
+         "shows": "Every open question in one table, with its section, the question and the owner."
+        },
+        {
+         "name": "Sources",
+         "shows": "Every file, marked used, example only or not read."
+        }
+       ]
+      },
+      {
+       "file": "<short-name>-blocking-questions.docx",
+       "format": "Word",
+       "purpose": "The open questions that block the work, written to be sent to the people who can answer them.",
+       "parts": [
+        {
+         "name": "Title block",
+         "shows": "The interface or process, the name of the draft specification, the source folder, the number of blocking questions, the number of other open questions and the date."
+        },
+        {
+         "name": "Summary",
+         "shows": "What the specification covers, how many questions block it and which sections cannot be finished. It says so when there are no road blockers."
+        },
+        {
+         "name": "Blocking questions",
+         "shows": "One row per road blocker: ID, question, why it blocks the work, source, who can answer, and an empty Answer column. It is left out when there are none."
+        },
+        {
+         "name": "Missing or unreadable documents",
+         "shows": "Each document that was absent or could not be read, why it is needed and the sections affected. It is left out when there are none, or when there are no blocking questions."
+        },
+        {
+         "name": "How to answer",
+         "shows": "Short directions for the people who fill in the answers."
+        },
+        {
+         "name": "Sources",
+         "shows": "The files used, and any that were not read."
+        }
+       ]
+      },
+      {
+       "file": "<short-name>-tech-spec-draft-flow-1.svg",
+       "format": "SVG",
+       "purpose": "An editable copy of a flow diagram from the draft, which opens in Visio.",
+       "parts": [
+        {
+         "name": "Flow diagram",
+         "shows": "The same boxes and arrows as the picture in the Word file. There is one file per diagram, numbered flow-1, flow-2 and so on."
+        }
+       ]
+      }
+     ],
+     "reading": [
+      {
+       "title": "Start with the chat summary",
+       "detail": "It tells you which files were used, which sections are waiting on an answer and how many questions are road blockers. Check that the counts agree with the two Word files."
+      },
+      {
+       "title": "Look for yellow boxes",
+       "detail": "A yellow box marks an open question in the section it affects. Every open question also appears in the table near the end of the draft."
+      },
+      {
+       "title": "Look for [BLOCKER]",
+       "detail": "A question marked [BLOCKER] stops a developer from building or testing that part, or means a section cannot be written. The same question appears in both files with the same ID. If the agent is unsure, it treats the question as a road blocker, so a person may decide that some are less urgent."
+      },
+      {
+       "title": "Follow To be confirmed",
+       "detail": "Where a value is unknown, the draft says To be confirmed and gives the question ID, such as Q-01. Find that ID in the Open questions table to see what is needed."
+      },
+      {
+       "title": "Check Appendix A next",
+       "detail": "This lists what changed from the current system. The main sections describe the new system only and do not mark changes. Not stated in the Requirement column means the documents give no requirement number for that change."
+      },
+      {
+       "title": "Compare the layout field by field",
+       "detail": "Check each row of the layout section and Appendix B against your layout document. Pay most attention to fields marked New, Removed or Changed."
+      },
+      {
+       "title": "Read the trace statuses",
+       "detail": "Covered means the requirement is met in the section named. Partly covered and Not covered need a person to decide what is still to be written or asked."
+      },
+      {
+       "title": "Check the Sources list",
+       "detail": "Files marked example only gave wording and depth, not facts. Files marked not read could not be opened, so nothing in the draft comes from them. Provide a readable copy if one of them matters."
+      }
+     ],
+     "rules": [
+      {
+       "rule": "Your documents only",
+       "detail": "The agent uses only the documents in the folder and the files you attach. It never invents field names, lengths, values, file names, dates, system names, rules or requirement numbers."
+      },
+      {
+       "rule": "Exact copying",
+       "detail": "Field names, types, lengths and codes are copied exactly as the layout gives them."
+      },
+      {
+       "rule": "Sources named",
+       "detail": "Every rule and change names the file it came from, with the section, sheet, row or page."
+      },
+      {
+       "rule": "Requirements come first",
+       "detail": "When the requirements contradict the current-system specification, the agent follows the requirements and lists the change."
+      },
+      {
+       "rule": "No choosing between new-system sources",
+       "detail": "When two new-system documents contradict each other, the agent does not choose. It raises a road blocker for a person to settle."
+      },
+      {
+       "rule": "No dropped sections",
+       "detail": "Every section of the current-system specification is kept. If the documents say nothing new for it, the agent says what is missing and raises a question."
+      },
+      {
+       "rule": "Unread files are declared",
+       "detail": "The agent never says it read a file that it could not open. It lists the file as not read."
+      },
+      {
+       "rule": "Personal information stays out",
+       "detail": "The agent does not copy personal or health information from sample files or records. It describes the format, or uses made-up values and says they are made up."
+      },
+      {
+       "rule": "Attached files win",
+       "detail": "If an attached file and a folder file are versions of the same document, the agent uses the attached one and says so."
+      }
+     ],
+     "examples": [
+      {
+       "situation": "Your documents are in a shared folder and you want the full draft.",
+       "type": "Draft the new-system technical specification from the documents in this folder: <paste the folder link or path>",
+       "result": "A table of the files found and what each is used as, then the draft specification, the blocking questions file and a copy of each diagram."
+      },
+      {
+       "situation": "You have the files on your computer and not in a shared folder.",
+       "type": "Draft the new-system technical specification from the files I have attached.",
+       "result": "The same set of files, built from your attachments. Source references show (attached) after the name of each file you attached."
+      },
+      {
+       "situation": "You only want to know what is different.",
+       "type": "Compare the current-system spec with the new-system layout and requirements in this folder and list every change: <paste the folder link or path>",
+       "result": "A table of changes in the chat, with the section, the current system, the new system, requirement and source. No files are made."
+      },
+      {
+       "situation": "You need to chase answers before the draft is written.",
+       "type": "Read the documents in this folder and give me only the blocking questions file: <paste the folder link or path>",
+       "result": "The blocking questions Word file only."
+      },
+      {
+       "situation": "You are not sure what to put in the folder.",
+       "type": "What documents do you need in the folder to draft a technical specification?",
+       "result": "A short answer that lists the current-system specification, the new-system file layout, the requirements and, if you have one, a finished example."
+      }
+     ],
+     "options": [
+      {
+       "name": "Changes only",
+       "detail": "Ask for the changes alone and the agent answers in the chat with a table and makes no files.",
+       "type": "List every change between the current-system spec and the new-system layout and requirements in this folder: <paste the folder link or path>"
+      },
+      {
+       "name": "Blocking questions only",
+       "detail": "Ask for the questions alone and the agent builds only that Word file.",
+       "type": "Give me only the blocking questions file for the documents in this folder: <paste the folder link or path>"
+      },
+      {
+       "name": "Standard section order",
+       "detail": "If you have no current-system specification, the agent can use its own section order. It runs from Purpose and scope to Assumptions.",
+       "type": "There is no current-system specification. Go ahead with the standard section order."
+      },
+      {
+       "name": "Version and reviewer",
+       "detail": "The draft says Draft 1 and To be assigned unless you give a different version or name a reviewer.",
+       "type": "Set the version to Draft 2 and the reviewer to the development lead."
+      }
+     ],
+     "trouble": [
+      {
+       "problem": "The agent asks for a folder and produces nothing.",
+       "cause": "Your message had no folder link and no attached files.",
+       "fix": "Paste the folder link or attach the files, then send your request again."
+      },
+      {
+       "problem": "The agent says it cannot open the folder.",
+       "cause": "The folder may not be shared with you, or SharePoint and OneDrive may not be turned on for the agent.",
+       "fix": "Check that you can open the folder yourself, or attach the files in the chat. If you can open it and the agent still cannot, ask your administrator to check the setting."
+      },
+      {
+       "problem": "The agent says the current-system specification is missing.",
+       "cause": "It did not find one in the folder or in your attachments.",
+       "fix": "Add it to the folder or attach it. If there is none, tell the agent to go ahead with the standard section order."
+      },
+      {
+       "problem": "The agent stops and says there is nothing to update the specification with.",
+       "cause": "It found no new-system layout and no requirements.",
+       "fix": "Provide at least one of them. Both give a fuller draft."
+      },
+      {
+       "problem": "A file is listed as not read.",
+       "cause": "It may be a Visio flow or a scanned image that the agent cannot read.",
+       "fix": "Attach a readable PDF copy and ask the agent to update both documents."
+      },
+      {
+       "problem": "No Word files come back and the content appears in the chat.",
+       "cause": "The agent could not build files. Code interpreter may be turned off.",
+       "fix": "Use the chat content for now, and ask your administrator to check that Code interpreter is turned on."
+      },
+      {
+       "problem": "You receive an HTML file instead of a Word file.",
+       "cause": "The Word building feature was not available, so the agent made a styled web page with the same content.",
+       "fix": "Open the file in a browser and review it there. Ask your administrator to look into it if you need Word."
+      },
+      {
+       "problem": "Only the blocking questions file comes back at first.",
+       "cause": "The documents were too long to finish in one reply. The agent gives this file first and says which sections are still to do.",
+       "fix": "Tell the agent to continue with the remaining sections."
+      },
+      {
+       "problem": "A flow appears as a list and not as a picture.",
+       "cause": "The picture could not be drawn.",
+       "fix": "Use the separate diagram file that the agent still gives you. It opens in Visio."
+      }
+     ],
+     "limits": [
+      "The draft is only as complete as the documents you provide. Gaps in them become open questions.",
+      "The agent writes one specification per run.",
+      "It cannot edit or create Visio files and may not be able to read them. Its diagrams are drawn new, so compare them with your originals.",
+      "Very long documents may take more than one reply to finish.",
+      "The setup material includes a sample pair of documents built from made-up data, and test requests for the administrator to run with real sample files.",
+      "The setup material does not record any results from testing with real documents."
+     ],
+     "checklist": [
+      "The list of files used is right, and no important file is marked not read.",
+      "Every section of the current-system specification is present and in the same order.",
+      "Every field name, type and length matches the new-system layout.",
+      "Each change in Appendix A is correct and its source can be found.",
+      "Requirements marked Partly covered or Not covered have been looked at.",
+      "Every [BLOCKER] question appears in both files with the same ID.",
+      "Each flow diagram matches the numbered steps and the source documents.",
+      "No personal or health information appears in either file."
+     ],
+     "afterwards": [
+      "A developer reviews both files and corrects the draft where needed.",
+      "Send the blocking questions file to the people who can answer, and ask them to return it to the developer who owns the specification.",
+      "When answers or new documents arrive, attach them in the chat and ask the agent to update both files.",
+      "Appendix A is a review aid. You can remove it before the specification is circulated.",
+      "Complete any revision history or approvals table by hand at review, because the agent does not fill these in."
+     ],
+     "setupFile": "kit/agent-setup.md",
+     "adminFiles": [],
+     "glossary": [
+      {
+       "term": "The current system",
+       "meaning": "The interface or process as it is specified today."
+      },
+      {
+       "term": "the new system",
+       "meaning": "The new version of the interface or process that the draft describes."
+      },
+      {
+       "term": "Open question",
+       "meaning": "Something the documents leave out, leave unclear, leave undecided or disagree on. Each has an ID such as Q-01."
+      },
+      {
+       "term": "Road blocker",
+       "meaning": "An open question that must be answered before a developer can build or test that part, or before a section can be written. It is marked [BLOCKER] in the draft."
+      },
+      {
+       "term": "File layout",
+       "meaning": "The list of fields in a file, in order, with the type, length and allowed values of each."
+      },
+      {
+       "term": "Full file or changes only",
+       "meaning": "Whether each file holds every record, or only the records that changed."
+      },
+      {
+       "term": "Requirements trace",
+       "meaning": "A table that shows which section of the specification covers each requirement."
+      },
+      {
+       "term": "Hand-off",
+       "meaning": "A point in the flow where a file or record passes from one system to another."
+      }
+     ],
+     "kitNote": "The agent's kit is not part of this project, so the set-up files are not listed here. Ask your administrator for them. System names in this guide have been made general."
+    }
+   },
    {
     "id": "AGT-04",
     "folder": "project-plan-alerts",

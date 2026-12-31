@@ -8,7 +8,7 @@
 
   /* A link to a file works only when the console is opened from its project folder or with npm start. */
   function href(it, file) {
-    var g = store(), base = location.protocol === 'file:' ? (it.fileBase || g.fileBase) : (/^https?:$/.test(location.protocol) ? g.httpBase : null);
+    var g = store(), base = location.protocol === 'file:' ? (it.fileBase || g.fileBase) : (/^https?:$/.test(location.protocol) ? (it.httpBase || g.httpBase) : null);
     if (!base || !/\.[a-z0-9]+$/i.test(file)) return null;
     return base + it.folder + '/' + file.split('/').map(encodeURIComponent).join('/');
   }
@@ -22,7 +22,7 @@
       if (h) linked = true;
       return '<tr><td>' + (h ? '<a class="mono small" href="' + esc(h) + '" target="_blank" rel="noopener">' + esc(f.file) + '</a>' : '<span class="mono small">' + esc(f.file) + '</span>') + '</td><td>' + esc(f.what) + '</td></tr>';
     }).join('');
-    return '<div class="table-wrap"><table class="table"><thead><tr><th>File</th><th>What it is for</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    return '<div class="table-wrap"><table class="table"><thead><tr><th>File</th><th>What it is for</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + (it.note ? '<p class="small muted">' + esc(it.note) + '</p>' : '') +
       '<p class="xsmall muted">Files are in the <span class="mono">' + esc(it.folder) + '</span> folder of the ' + esc(store().where || 'project') + '. ' +
       (linked ? 'A link opens the file in a new tab.' : 'The links work when this page is opened from its project folder.') + '</p>';
   };
