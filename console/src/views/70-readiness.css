@@ -1,0 +1,29 @@
+/* Readiness additions. Tokens only. */
+.readiness-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.readiness-stats { margin-bottom: var(--s6); }
+.readiness-tabs { margin-bottom: var(--s5); }
+.readiness-bar { margin-bottom: var(--s3); gap: var(--s4); flex-wrap: wrap; }
+.readiness-need { min-width: 200px; font-weight: 500; }
+.readiness-note { min-width: 220px; }
+.readiness-wrap { flex-wrap: wrap; }
+.readiness-flash { outline: 2px solid var(--teal); outline-offset: -2px; }
+tr.readiness-flash > td { background: var(--teal-tint); }
+
+.readiness-dec { display: flex; gap: var(--s5); align-items: flex-start; }
+.readiness-dec-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s3); }
+.readiness-dec-act { display: flex; flex-direction: column; gap: var(--s2); flex: none; }
+.readiness-set { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.readiness-set legend { padding: 0; margin-bottom: 6px; font-size: var(--fs-sm); font-weight: 500; }
+.readiness-set .err { color: var(--red); }
+
+.readiness-dep { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s4); align-items: center; padding: var(--s4); border-bottom: 1px solid var(--line); }
+.readiness-dep:last-child { border-bottom: 0; }
+.readiness-node { display: flex; flex-direction: column; gap: 6px; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-sm); }
+.readiness-outside { border-style: dashed; border-color: var(--line-strong); }
+.readiness-arrow { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); }
+
+.readiness-ms-head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.readiness-meter { width: 100%; }
+.readiness-ms { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s2) 0; font-size: var(--fs-sm); cursor: pointer; }
+.readiness-ms input { width: 16px; height: 16px; margin: 2px 0 0; flex: none; }
+.readiness-ms-id { display: block; }

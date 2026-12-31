@@ -1,0 +1,42 @@
+{
+  "agent_name": "Plan Update Intake",
+  "skill_name": "plan-update-intake",
+  "summary": "Reads the replies people send back to the daily project plan alerts and prepares the end-of-day list of proposed plan updates: the plan row, what changes, and the sender's own words. A project manager reviews the list and enters the changes in the plan.",
+  "when_to_use": "Use this skill when someone supplies the project plan export and the replies to the plan alerts, as saved files or pasted text, and asks for the plan updates, the reply summary or who has not replied.",
+  "skill_description": "Turns replies to project plan alerts into a reviewed list of proposed plan updates: matches each reply to its plan row, shows current and proposed values with the sender's words, flags anything to check, and lists who has not replied. Use for plan update intake, reply summary, end-of-day plan updates, who has not replied.",
+  "inputs": [
+    {"name": "Project plan export", "what": "The same Excel export of the project plan that the alerts were built from.", "required": true, "formats": ["xlsx", "csv"]},
+    {"name": "Replies", "what": "The replies to the alerts: saved email files, text files, or text pasted into the chat.", "required": true, "formats": ["eml", "txt", "html"]},
+    {"name": "Alert workbook", "what": "The plan-alerts workbook for the same day, used to tell which rows were asked about and who has not replied.", "required": false, "formats": ["xlsx"]},
+    {"name": "Team roster", "what": "The email address for each name in the plan, used to match a sender to a task owner.", "required": false, "formats": ["xlsx", "csv"]}
+  ],
+  "output": {
+    "format": "xlsx",
+    "called": "a plan updates workbook and a summary report",
+    "file_name": "plan-updates",
+    "title": "Plan Update Intake",
+    "subtitle": "Proposed plan updates",
+    "meta_fields": ["Plan file", "As of", "Status"],
+    "sections": [
+      {"heading": "Summary", "guidance": "Built by the script.", "block": "key_value"}
+    ]
+  },
+  "rules": [],
+  "reviewer": "A project manager",
+  "starters": [
+    {"title": "Today's plan updates", "text": "Prepare today's plan updates from the plan export and the replies in this folder: <paste the folder link or path>"},
+    {"title": "Updates from pasted replies", "text": "Prepare plan updates from the attached plan export and these replies: <paste the replies>"},
+    {"title": "Who has not replied?", "text": "Who has not replied to today's plan alerts? The export, the alert workbook and the replies are in this folder: <paste the folder link or path>"},
+    {"title": "Add more replies", "text": "Add these replies to today's plan updates and rebuild the files: <paste the replies>"},
+    {"title": "What do you need from me?", "text": "What do you need to prepare the plan updates?"}
+  ],
+  "tests": [
+    {"prompt": "Prepare today's plan updates from the plan export and the replies in this folder: <folder link>", "expect": "The agent names the export and the replies it used, then returns the workbook and the summary, with counts of proposed updates, items to check, replies not matched and tasks with no reply."},
+    {"prompt": "Prepare plan updates.", "expect": "The agent asks for the plan export and the replies and produces nothing yet."},
+    {"prompt": "(paste a reply that names a task but gives no row number)", "expect": "The reply appears on the Not matched sheet with possible rows. The agent does not pick a row itself."}
+  ],
+  "knowledge_urls": [],
+  "capabilities": ["OneDriveAndSharePoint", "CodeInterpreter"],
+  "style": {"accent": "0B5CAB", "organisation": "", "question_fill": "FFEB3B", "footer_note": "Prepared with AI assistance from the plan export and the replies supplied. A project manager reviews it before the plan is changed."},
+  "developer": {"name": "Your organisation", "websiteUrl": "https://www.example.com", "privacyUrl": "https://www.example.com/privacy", "termsOfUseUrl": "https://www.example.com/terms"}
+}

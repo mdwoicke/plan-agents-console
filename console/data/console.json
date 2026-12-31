@@ -1,0 +1,1231 @@
+{
+ "meta": {
+  "title": "Agent Admin Console",
+  "programme": "Sample programme",
+  "scope": "Project plan agents 4, 5 and 6",
+  "runDate": "2026-12-30",
+  "sampleNote": "Tasks, people on tasks, replies, meetings and runs shown here are made-up samples.",
+  "version": 1
+ },
+ "states": {
+  "agent": {
+   "built": {
+    "label": "Built",
+    "tone": "green"
+   },
+   "mostly": {
+    "label": "Mostly built",
+    "tone": "teal"
+   },
+   "trial": {
+    "label": "In team trial",
+    "tone": "green"
+   },
+   "paused": {
+    "label": "Paused",
+    "tone": ""
+   }
+  },
+  "capability": {
+   "ready": {
+    "label": "Ready",
+    "tone": "green"
+   },
+   "building": {
+    "label": "Being built",
+    "tone": "teal"
+   },
+   "decision": {
+    "label": "Needs a decision",
+    "tone": "amber"
+   },
+   "unknown": {
+    "label": "Not yet known",
+    "tone": ""
+   },
+   "blocked": {
+    "label": "Blocked",
+    "tone": "red"
+   }
+  },
+  "decision": {
+   "open": {
+    "label": "Open",
+    "tone": "amber"
+   },
+   "answered": {
+    "label": "Answered",
+    "tone": "green"
+   },
+   "later": {
+    "label": "Later version",
+    "tone": ""
+   }
+  },
+  "proposal": {
+   "pending": {
+    "label": "Waiting for review",
+    "tone": "amber"
+   },
+   "check": {
+    "label": "Check first",
+    "tone": "amber"
+   },
+   "unmatched": {
+    "label": "Not matched",
+    "tone": "red"
+   },
+   "approved": {
+    "label": "Accepted",
+    "tone": "green"
+   },
+   "rejected": {
+    "label": "Rejected",
+    "tone": ""
+   }
+  },
+  "run": {
+   "ok": {
+    "label": "Completed",
+    "tone": "green"
+   },
+   "warn": {
+    "label": "Completed with a note",
+    "tone": "amber"
+   },
+   "fail": {
+    "label": "Failed",
+    "tone": "red"
+   }
+  }
+ },
+ "agents": [
+  {
+   "id": "AGT-04",
+   "name": "Project Plan Alerts",
+   "short": "Alerts",
+   "status": "built",
+   "enabled": true,
+   "purpose": "Reads the project implementation plan every day and tells each workstream which of its tasks are overdue and which are in progress.",
+   "users": "The project managers run it. Task owners receive it.",
+   "starts": "Once a day. Today a person starts it; a scheduled send is the target.",
+   "reads": "An Excel export of the plan, saved in the Project Plan folder on the programme Teams site. It does not connect to the plan tool in the first version.",
+   "steps": [
+    "Opens the latest Excel export.",
+    "Groups tasks by workstream. The pilot covers Capability Management, Development and Configuration.",
+    "Works out who belongs to each workstream from the names on its tasks.",
+    "Applies the two rules using the run date.",
+    "Prepares one message per workstream to everyone in it, overdue tasks first, and copies the project management team.",
+    "Sends by email once a day. A Teams message is a welcome second channel."
+   ],
+   "rules": [
+    {
+     "bucket": "Overdue",
+     "when": "Complete is under 100% and the end date is before the run date",
+     "asks": "An update right away, and any blocker"
+    },
+    {
+     "bucket": "In progress",
+     "when": "Complete is under 100% and the start date is the run date or earlier",
+     "asks": "The new percentage, and any risk to the end date"
+    }
+   ],
+   "outputs": [
+    "Alert workbook with one sheet per workstream",
+    "Ready-to-send message per workstream, with a short Teams version",
+    "Send list for the email flow",
+    "Summary for the project management team"
+   ],
+   "doesNot": "It does not change the plan. Today it does not send on its own: a person sends the messages or an email flow does.",
+   "later": "A fully scheduled run with no person starting it. That needs an account allowed to read the folder and send mail.",
+   "settings": {
+    "schedule": "Daily, weekdays",
+    "sourceFolder": "Programme Teams site / Project Plan",
+    "channelEmail": true,
+    "channelTeams": false,
+    "copyTo": "Project management team",
+    "pilotOnly": true,
+    "overdueFirst": true,
+    "staleExportWarning": true
+   },
+   "kit": "project-plan-alerts (skill zip, setup sheet, instructions, email flow steps)"
+  },
+  {
+   "id": "AGT-05",
+   "name": "Plan Update Intake",
+   "short": "Intake",
+   "status": "built",
+   "enabled": true,
+   "purpose": "Reads what task owners send back after an alert and gives the project managers one list of changes to make in the plan.",
+   "users": "The project managers.",
+   "starts": "At the end of each day.",
+   "reads": "Replies to the alert messages. The route the replies arrive by is not chosen yet.",
+   "steps": [
+    "Collects the day's replies for each workstream.",
+    "Matches each reply to the task it refers to, by row number where it can and by task description where it cannot.",
+    "Writes one line per change, with the sender's own words beside it.",
+    "Gives the list to the project managers, who apply it by hand."
+   ],
+   "rules": [
+    {
+     "bucket": "Proposed",
+     "when": "The reply names a row, the figure is in the sender's words and the sender is on the task's workstream",
+     "asks": "A project manager accepts or rejects it"
+    },
+    {
+     "bucket": "Check first",
+     "when": "A figure, date or sender cannot be confirmed from the reply",
+     "asks": "A project manager reads the reply before deciding"
+    },
+    {
+     "bucket": "Not matched",
+     "when": "No plan row fits the reply",
+     "asks": "A project manager picks the row or sets it aside"
+    }
+   ],
+   "outputs": [
+    "Workbook of proposed updates with the sender's own words",
+    "Items to check first, replies not matched and tasks with no reply",
+    "Summary for the project management team"
+   ],
+   "doesNot": "It never changes the plan. Only the named plan editors can edit the plan, and every change is reviewed before it is applied.",
+   "later": "The list is approved and the agent applies it. That needs a connection to the plan tool and is only considered once the summaries are trusted.",
+   "settings": {
+    "schedule": "Daily, end of day",
+    "replyRoute": "Not chosen",
+    "matchBy": "Row number, then task description",
+    "requireQuote": true,
+    "flagUnknownSender": true,
+    "sendSummaryTo": "Project managers"
+   },
+   "kit": "plan-update-intake (skill zip, setup sheet, instructions)"
+  },
+  {
+   "id": "AGT-06",
+   "name": "Meeting Notes to Plan and IRAD",
+   "short": "Notes",
+   "status": "built",
+   "enabled": false,
+   "purpose": "Reads meeting notes and proposes what should change in the project plan and the IRAD log.",
+   "users": "The project managers.",
+   "starts": "After a meeting, or once a day over that day's notes.",
+   "reads": "The meeting invites and notes kept in OneNote, the project plan export and the IRAD spreadsheet.",
+   "steps": [
+    "Reads the notes from each meeting.",
+    "Picks out decisions, new risks, date changes and new tasks.",
+    "Matches each one to a plan row or an IRAD entry, or flags it as new.",
+    "Writes a list of suggested changes, each with the meeting it came from.",
+    "A project manager approves the list before anything is changed."
+   ],
+   "rules": [
+    {
+     "bucket": "Suggestion",
+     "when": "The item is tied to a line of the notes and to a plan row or IRAD entry",
+     "asks": "A project manager accepts or rejects it"
+    },
+    {
+     "bucket": "New item",
+     "when": "The item is in the notes but fits no row or entry",
+     "asks": "A project manager decides where it belongs"
+    },
+    {
+     "bucket": "Left out",
+     "when": "The item cannot be tied to a line of the notes",
+     "asks": "Nothing. It is not suggested"
+    }
+   ],
+   "outputs": [
+    "A list of suggested changes to the plan and the IRAD log, each with its meeting and source line"
+   ],
+   "doesNot": "It does not write to the plan or the IRAD log.",
+   "later": "Build on the Copilot agent already run against the IRAD files instead of starting again.",
+   "settings": {
+    "schedule": "Not set",
+    "notesSource": "OneNote meeting notes",
+    "planSource": "Latest plan export",
+    "iradSource": "IRAD spreadsheet",
+    "requireSourceLine": true
+   },
+   "kit": "meeting-notes-to-plan (skill zip, setup sheet, instructions)"
+  }
+ ],
+ "workstreams": [
+  {
+   "id": "WS-CAP",
+   "name": "Capability Management",
+   "pilot": true,
+   "lead": "Dana Whitfield",
+   "members": [
+    "Dana Whitfield",
+    "Priya Raman",
+    "Tom Okafor"
+   ]
+  },
+  {
+   "id": "WS-DEV",
+   "name": "Development",
+   "pilot": true,
+   "lead": "Luis Ortega",
+   "members": [
+    "Luis Ortega",
+    "Hannah Berg",
+    "Sam Delgado",
+    "Mei Tanaka"
+   ]
+  },
+  {
+   "id": "WS-CFG",
+   "name": "Configuration",
+   "pilot": true,
+   "lead": "Grace Lindqvist",
+   "members": [
+    "Grace Lindqvist",
+    "Andre Novak",
+    "Ruth Chen"
+   ]
+  },
+  {
+   "id": "WS-TST",
+   "name": "Testing",
+   "pilot": false,
+   "lead": "Owen Pike",
+   "members": [
+    "Owen Pike",
+    "Nadia Farouk"
+   ]
+  },
+  {
+   "id": "WS-TRN",
+   "name": "Training",
+   "pilot": false,
+   "lead": "Carla Moreno",
+   "members": [
+    "Carla Moreno"
+   ]
+  }
+ ],
+ "roster": [
+  {
+   "name": "Andre Novak",
+   "email": "andre.novak@example.com"
+  },
+  {
+   "name": "Carla Moreno",
+   "email": "carla.moreno@example.com"
+  },
+  {
+   "name": "Dana Whitfield",
+   "email": "dana.whitfield@example.com"
+  },
+  {
+   "name": "Grace Lindqvist",
+   "email": "grace.lindqvist@example.com"
+  },
+  {
+   "name": "Hannah Berg",
+   "email": "hannah.berg@example.com"
+  },
+  {
+   "name": "Luis Ortega",
+   "email": "luis.ortega@example.com"
+  },
+  {
+   "name": "Mei Tanaka",
+   "email": "mei.tanaka@example.com"
+  },
+  {
+   "name": "Nadia Farouk",
+   "email": "nadia.farouk@example.com"
+  },
+  {
+   "name": "Owen Pike",
+   "email": "owen.pike@example.com"
+  },
+  {
+   "name": "Priya Raman",
+   "email": "priya.raman@example.com"
+  },
+  {
+   "name": "Ruth Chen",
+   "email": "ruth.chen@example.com"
+  },
+  {
+   "name": "Sam Delgado",
+   "email": "sam.delgado@example.com"
+  },
+  {
+   "name": "Tom Okafor",
+   "email": "tom.okafor@example.com"
+  }
+ ],
+ "pmTeam": [
+  "Project manager 1",
+  "Project manager 2"
+ ],
+ "planEditors": [
+  "Project manager 1",
+  "Project manager 2",
+  "Plan administrator"
+ ],
+ "plan": {
+  "exportName": "plan-export-2026-12-30.xlsx",
+  "exportSaved": "2026-12-30",
+  "folder": "Programme Teams site / Project Plan",
+  "expectedSize": "About 1,000 lines when the plan is complete",
+  "rows": [
+   {
+    "row": 12,
+    "ws": "WS-CAP",
+    "task": "Confirm capability list for release 1",
+    "owner": "Dana Whitfield",
+    "start": "2026-11-30",
+    "end": "2026-12-24",
+    "pct": 80
+   },
+   {
+    "row": 13,
+    "ws": "WS-CAP",
+    "task": "Map capabilities to requirement areas",
+    "owner": "Priya Raman",
+    "start": "2026-12-10",
+    "end": "2026-12-28",
+    "pct": 60
+   },
+   {
+    "row": 14,
+    "ws": "WS-CAP",
+    "task": "Review capability owners with product owners",
+    "owner": "Tom Okafor",
+    "start": "2026-12-20",
+    "end": "2027-01-04",
+    "pct": 40
+   },
+   {
+    "row": 15,
+    "ws": "WS-CAP",
+    "task": "Sign off capability roadmap",
+    "owner": "Dana Whitfield",
+    "start": "2026-12-25",
+    "end": "2027-01-11",
+    "pct": 10
+   },
+   {
+    "row": 16,
+    "ws": "WS-CAP",
+    "task": "Draft capability readiness checklist",
+    "owner": "Priya Raman",
+    "start": "2027-01-02",
+    "end": "2027-01-19",
+    "pct": 0
+   },
+   {
+    "row": 17,
+    "ws": "WS-CAP",
+    "task": "Baseline capability metrics",
+    "owner": "Tom Okafor",
+    "start": "2026-11-20",
+    "end": "2026-12-18",
+    "pct": 100
+   },
+   {
+    "row": 41,
+    "ws": "WS-DEV",
+    "task": "Build member file intake job",
+    "owner": "Luis Ortega",
+    "start": "2026-12-05",
+    "end": "2026-12-26",
+    "pct": 70
+   },
+   {
+    "row": 42,
+    "ws": "WS-DEV",
+    "task": "Build eligibility load routine",
+    "owner": "Hannah Berg",
+    "start": "2026-12-12",
+    "end": "2026-12-29",
+    "pct": 90
+   },
+   {
+    "row": 43,
+    "ws": "WS-DEV",
+    "task": "Unit test claims extract",
+    "owner": "Sam Delgado",
+    "start": "2026-12-18",
+    "end": "2027-01-02",
+    "pct": 50
+   },
+   {
+    "row": 44,
+    "ws": "WS-DEV",
+    "task": "Code review of intake job",
+    "owner": "Mei Tanaka",
+    "start": "2026-12-27",
+    "end": "2027-01-03",
+    "pct": 20
+   },
+   {
+    "row": 45,
+    "ws": "WS-DEV",
+    "task": "Set up nightly build",
+    "owner": "Luis Ortega",
+    "start": "2026-12-15",
+    "end": "2027-01-07",
+    "pct": 65
+   },
+   {
+    "row": 46,
+    "ws": "WS-DEV",
+    "task": "Draft technical specification for extract 3",
+    "owner": "Hannah Berg",
+    "start": "2026-12-30",
+    "end": "2027-01-13",
+    "pct": 0
+   },
+   {
+    "row": 47,
+    "ws": "WS-DEV",
+    "task": "Performance test plan",
+    "owner": "Sam Delgado",
+    "start": "2027-01-05",
+    "end": "2027-01-24",
+    "pct": 0
+   },
+   {
+    "row": 48,
+    "ws": "WS-DEV",
+    "task": "Retire prototype scripts",
+    "owner": "Mei Tanaka",
+    "start": "2026-11-15",
+    "end": "2026-12-10",
+    "pct": 100
+   },
+   {
+    "row": 121,
+    "ws": "WS-CFG",
+    "task": "Load benefit plan tables",
+    "owner": "Grace Lindqvist",
+    "start": "2026-12-08",
+    "end": "2026-12-22",
+    "pct": 50
+   },
+   {
+    "row": 122,
+    "ws": "WS-CFG",
+    "task": "Configure provider network rules",
+    "owner": "Andre Novak",
+    "start": "2026-12-16",
+    "end": "2026-12-27",
+    "pct": 35
+   },
+   {
+    "row": 123,
+    "ws": "WS-CFG",
+    "task": "Configure letter templates",
+    "owner": "Ruth Chen",
+    "start": "2026-12-21",
+    "end": "2027-01-05",
+    "pct": 50
+   },
+   {
+    "row": 124,
+    "ws": "WS-CFG",
+    "task": "Set up user roles and access",
+    "owner": "Grace Lindqvist",
+    "start": "2026-12-24",
+    "end": "2027-01-08",
+    "pct": 25
+   },
+   {
+    "row": 125,
+    "ws": "WS-CFG",
+    "task": "Configure fee schedules",
+    "owner": "Andre Novak",
+    "start": "2026-12-28",
+    "end": "2027-01-14",
+    "pct": 5
+   },
+   {
+    "row": 126,
+    "ws": "WS-CFG",
+    "task": "Validate configuration against design",
+    "owner": "Ruth Chen",
+    "start": "2027-01-07",
+    "end": "2027-01-27",
+    "pct": 0
+   },
+   {
+    "row": 127,
+    "ws": "WS-CFG",
+    "task": "Environment set-up for configuration",
+    "owner": "Grace Lindqvist",
+    "start": "2026-11-10",
+    "end": "2026-11-30",
+    "pct": 100
+   },
+   {
+    "row": 201,
+    "ws": "WS-TST",
+    "task": "Write system test cases",
+    "owner": "Owen Pike",
+    "start": "2026-12-14",
+    "end": "2026-12-25",
+    "pct": 75
+   },
+   {
+    "row": 202,
+    "ws": "WS-TST",
+    "task": "Prepare test data",
+    "owner": "Nadia Farouk",
+    "start": "2026-12-22",
+    "end": "2027-01-06",
+    "pct": 30
+   },
+   {
+    "row": 203,
+    "ws": "WS-TST",
+    "task": "Plan user acceptance testing",
+    "owner": "Owen Pike",
+    "start": "2027-01-09",
+    "end": "2027-01-29",
+    "pct": 0
+   },
+   {
+    "row": 260,
+    "ws": "WS-TRN",
+    "task": "Outline training curriculum",
+    "owner": "Carla Moreno",
+    "start": "2026-12-23",
+    "end": "2027-01-09",
+    "pct": 45
+   },
+   {
+    "row": 261,
+    "ws": "WS-TRN",
+    "task": "Draft quick reference guides",
+    "owner": "Carla Moreno",
+    "start": "2027-01-11",
+    "end": "2027-02-03",
+    "pct": 0
+   },
+   {
+    "row": 262,
+    "ws": "WS-TRN",
+    "task": "Book training rooms",
+    "owner": "",
+    "start": "2026-12-26",
+    "end": "2027-01-01",
+    "pct": 0
+   }
+  ]
+ },
+ "alerts": {
+  "lastPrepared": "",
+  "sent": {}
+ },
+ "replies": [
+  {
+   "id": "RP-01",
+   "from": "Dana Whitfield",
+   "ws": "WS-CAP",
+   "received": "2026-12-30",
+   "text": "Row 12 is now at 95%, waiting on one sign-off. Row 15 is on track."
+  },
+  {
+   "id": "RP-02",
+   "from": "Priya Raman",
+   "ws": "WS-CAP",
+   "received": "2026-12-30",
+   "text": "Row 13: 80% done. End date is at risk, I need the requirement areas list first."
+  },
+  {
+   "id": "RP-03",
+   "from": "Luis Ortega",
+   "ws": "WS-DEV",
+   "received": "2026-12-30",
+   "text": "Row 41 complete, 100%. Nightly build is about two thirds there."
+  },
+  {
+   "id": "RP-04",
+   "from": "Hannah Berg",
+   "ws": "WS-DEV",
+   "received": "2026-12-30",
+   "text": "Eligibility load is finished apart from review. Can we move the end date to next Friday?"
+  },
+  {
+   "id": "RP-05",
+   "from": "Grace Lindqvist",
+   "ws": "WS-CFG",
+   "received": "2026-12-30",
+   "text": "Row 121 is blocked: the benefit tables from the client have not arrived."
+  },
+  {
+   "id": "RP-06",
+   "from": "Ruth Chen",
+   "ws": "WS-CFG",
+   "received": "2026-12-30",
+   "text": "Row 123, change complete from 50% to 75%. End date at risk."
+  },
+  {
+   "id": "RP-07",
+   "from": "Jordan Ellis",
+   "ws": "",
+   "received": "2026-12-30",
+   "text": "Row 124 should be 60% now."
+  },
+  {
+   "id": "RP-08",
+   "from": "Andre Novak",
+   "ws": "WS-CFG",
+   "received": "2026-12-30",
+   "text": "The fee work is moving, will update tomorrow."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "MT-01",
+   "title": "Configuration weekly check-in",
+   "date": "2026-12-29",
+   "notesSource": "OneNote / Configuration / Weekly",
+   "lines": [
+    {
+     "n": 1,
+     "text": "Client confirmed the benefit tables will arrive in the first week of January."
+    },
+    {
+     "n": 2,
+     "text": "Decision: letter templates will follow the current layout for release 1."
+    },
+    {
+     "n": 3,
+     "text": "Risk raised: two configuration analysts are out for the first two weeks of January."
+    },
+    {
+     "n": 4,
+     "text": "Ruth to draft a validation checklist before configuration testing starts."
+    }
+   ]
+  },
+  {
+   "id": "MT-02",
+   "title": "Development stand-up",
+   "date": "2026-12-30",
+   "notesSource": "OneNote / Development / Stand-up",
+   "lines": [
+    {
+     "n": 1,
+     "text": "Extract 3 specification cannot start until the layout is signed off."
+    },
+    {
+     "n": 2,
+     "text": "Performance test plan to move two weeks later to follow the nightly build."
+    },
+    {
+     "n": 3,
+     "text": "General discussion on tooling, no decision."
+    }
+   ]
+  }
+ ],
+ "proposals": [
+  {
+   "id": "PU-001",
+   "source": "AGT-05",
+   "ref": "RP-01",
+   "ws": "WS-CAP",
+   "row": 12,
+   "kind": "percent",
+   "change": "Change complete from 80% to 95%",
+   "quote": "Row 12 is now at 95%, waiting on one sign-off.",
+   "from": "Dana Whitfield",
+   "match": "Row number",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "PU-002",
+   "source": "AGT-05",
+   "ref": "RP-02",
+   "ws": "WS-CAP",
+   "row": 13,
+   "kind": "percent",
+   "change": "Change complete from 60% to 80%",
+   "quote": "Row 13: 80% done.",
+   "from": "Priya Raman",
+   "match": "Row number",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "PU-003",
+   "source": "AGT-05",
+   "ref": "RP-02",
+   "ws": "WS-CAP",
+   "row": 13,
+   "kind": "risk",
+   "change": "Mark the end date at risk",
+   "quote": "End date is at risk, I need the requirement areas list first.",
+   "from": "Priya Raman",
+   "match": "Row number",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "PU-004",
+   "source": "AGT-05",
+   "ref": "RP-03",
+   "ws": "WS-DEV",
+   "row": 41,
+   "kind": "percent",
+   "change": "Change complete from 70% to 100%",
+   "quote": "Row 41 complete, 100%.",
+   "from": "Luis Ortega",
+   "match": "Row number",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "PU-005",
+   "source": "AGT-05",
+   "ref": "RP-03",
+   "ws": "WS-DEV",
+   "row": 45,
+   "kind": "percent",
+   "change": "Change complete from 65% to about 66%",
+   "quote": "Nightly build is about two thirds there.",
+   "from": "Luis Ortega",
+   "match": "Task description",
+   "state": "check",
+   "reason": "The sender gave no figure. Two thirds was read as about 66%."
+  },
+  {
+   "id": "PU-006",
+   "source": "AGT-05",
+   "ref": "RP-04",
+   "ws": "WS-DEV",
+   "row": 42,
+   "kind": "date",
+   "change": "Move the end date to next Friday",
+   "quote": "Can we move the end date to next Friday?",
+   "from": "Hannah Berg",
+   "match": "Task description",
+   "state": "check",
+   "reason": "The sender asked a question and gave no exact date."
+  },
+  {
+   "id": "PU-007",
+   "source": "AGT-05",
+   "ref": "RP-05",
+   "ws": "WS-CFG",
+   "row": 121,
+   "kind": "blocker",
+   "change": "Record a blocker: benefit tables from the client have not arrived",
+   "quote": "Row 121 is blocked: the benefit tables from the client have not arrived.",
+   "from": "Grace Lindqvist",
+   "match": "Row number",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "PU-008",
+   "source": "AGT-05",
+   "ref": "RP-06",
+   "ws": "WS-CFG",
+   "row": 123,
+   "kind": "percent",
+   "change": "Change complete from 50% to 75% and mark the end date at risk",
+   "quote": "Row 123, change complete from 50% to 75%. End date at risk.",
+   "from": "Ruth Chen",
+   "match": "Row number",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "PU-009",
+   "source": "AGT-05",
+   "ref": "RP-07",
+   "ws": "WS-CFG",
+   "row": 124,
+   "kind": "percent",
+   "change": "Change complete from 25% to 60%",
+   "quote": "Row 124 should be 60% now.",
+   "from": "Jordan Ellis",
+   "match": "Row number",
+   "state": "check",
+   "reason": "The sender is not on the roster for this task's workstream."
+  },
+  {
+   "id": "PU-010",
+   "source": "AGT-05",
+   "ref": "RP-08",
+   "ws": "WS-CFG",
+   "row": null,
+   "kind": "status",
+   "change": "No change stated",
+   "quote": "The fee work is moving, will update tomorrow.",
+   "from": "Andre Novak",
+   "match": "None",
+   "state": "unmatched",
+   "reason": "No row number, and more than one task could fit."
+  },
+  {
+   "id": "MN-001",
+   "source": "AGT-06",
+   "ref": "MT-01",
+   "line": 1,
+   "target": "Plan",
+   "ws": "WS-CFG",
+   "row": 121,
+   "kind": "date",
+   "change": "Note the expected arrival of the benefit tables in the first week of January",
+   "quote": "Client confirmed the benefit tables will arrive in the first week of January.",
+   "from": "Configuration weekly check-in",
+   "match": "Plan row",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "MN-002",
+   "source": "AGT-06",
+   "ref": "MT-01",
+   "line": 2,
+   "target": "IRAD",
+   "ws": "WS-CFG",
+   "row": null,
+   "kind": "decision",
+   "change": "Add a decision: letter templates follow the current layout for release 1",
+   "quote": "Decision: letter templates will follow the current layout for release 1.",
+   "from": "Configuration weekly check-in",
+   "match": "New IRAD entry",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "MN-003",
+   "source": "AGT-06",
+   "ref": "MT-01",
+   "line": 3,
+   "target": "IRAD",
+   "ws": "WS-CFG",
+   "row": null,
+   "kind": "new-risk",
+   "change": "Add a risk: two configuration analysts out for the first two weeks of January",
+   "quote": "Risk raised: two configuration analysts are out for the first two weeks of January.",
+   "from": "Configuration weekly check-in",
+   "match": "New IRAD entry",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "MN-004",
+   "source": "AGT-06",
+   "ref": "MT-01",
+   "line": 4,
+   "target": "Plan",
+   "ws": "WS-CFG",
+   "row": null,
+   "kind": "new-task",
+   "change": "Add a task: draft a validation checklist before configuration testing",
+   "quote": "Ruth to draft a validation checklist before configuration testing starts.",
+   "from": "Configuration weekly check-in",
+   "match": "New plan row",
+   "state": "check",
+   "reason": "No end date was given in the notes."
+  },
+  {
+   "id": "MN-005",
+   "source": "AGT-06",
+   "ref": "MT-02",
+   "line": 1,
+   "target": "Plan",
+   "ws": "WS-DEV",
+   "row": 46,
+   "kind": "blocker",
+   "change": "Record a blocker: waiting for the layout to be signed off",
+   "quote": "Extract 3 specification cannot start until the layout is signed off.",
+   "from": "Development stand-up",
+   "match": "Plan row",
+   "state": "pending",
+   "reason": ""
+  },
+  {
+   "id": "MN-006",
+   "source": "AGT-06",
+   "ref": "MT-02",
+   "line": 2,
+   "target": "Plan",
+   "ws": "WS-DEV",
+   "row": 47,
+   "kind": "date",
+   "change": "Move the start and end dates two weeks later",
+   "quote": "Performance test plan to move two weeks later to follow the nightly build.",
+   "from": "Development stand-up",
+   "match": "Plan row",
+   "state": "pending",
+   "reason": ""
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "CAP-01",
+   "agent": "AGT-04",
+   "need": "Read an Excel file from a Teams folder",
+   "state": "ready",
+   "note": "Works when a person runs the agent with SharePoint and OneDrive turned on.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-02",
+   "agent": "AGT-04",
+   "need": "Run on a daily schedule",
+   "state": "decision",
+   "note": "The agent cannot start itself. A scheduled flow can, once an account is agreed.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-03",
+   "agent": "AGT-04",
+   "need": "Send email",
+   "state": "decision",
+   "note": "Messages are prepared today and a person sends them. The email flow steps are written.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-04",
+   "agent": "AGT-04",
+   "need": "Post to Teams, if allowed",
+   "state": "unknown",
+   "note": "Welcome second channel. Not yet confirmed as allowed.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-05",
+   "agent": "AGT-04",
+   "need": "An account the agent runs under that can read the file",
+   "state": "decision",
+   "note": "Whether a service account is allowed is not yet known.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-06",
+   "agent": "AGT-05",
+   "need": "Read replies from an inbox or a Teams chat",
+   "state": "decision",
+   "note": "The reply route is not chosen. A shared inbox the agent can read is one option.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-07",
+   "agent": "AGT-05",
+   "need": "Match free-text replies to plan rows",
+   "state": "ready",
+   "note": "Built. Tested on made-up replies only.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-08",
+   "agent": "AGT-05",
+   "need": "Send a summary by email",
+   "state": "decision",
+   "note": "Same decision as sending alerts.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-09",
+   "agent": "AGT-06",
+   "need": "Read meeting notes kept in OneNote",
+   "state": "unknown",
+   "note": "Not yet tried in Copilot.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-10",
+   "agent": "AGT-06",
+   "need": "Read the plan and IRAD spreadsheets",
+   "state": "ready",
+   "note": "Same reading route as the plan export.",
+   "owner": ""
+  },
+  {
+   "id": "CAP-11",
+   "agent": "AGT-06",
+   "need": "Produce a suggestion list without writing to either file",
+   "state": "ready",
+   "note": "The agent is packaged and was run on made-up notes. It has not been tested in Copilot yet.",
+   "owner": ""
+  }
+ ],
+ "decisions": [
+  {
+   "id": "DEC-01",
+   "agents": [
+    "AGT-04",
+    "AGT-05"
+   ],
+   "question": "Can the agent have its own account, and can it send email and read replies?",
+   "state": "open",
+   "owner": "",
+   "answer": ""
+  },
+  {
+   "id": "DEC-02",
+   "agents": [
+    "AGT-05"
+   ],
+   "question": "How do owners reply so that each update lands on the right row?",
+   "state": "open",
+   "owner": "",
+   "answer": "Options to put forward include a shared inbox the agent can read."
+  },
+  {
+   "id": "DEC-03",
+   "agents": [
+    "AGT-04"
+   ],
+   "question": "Is posting the alert to Teams allowed as a second channel?",
+   "state": "open",
+   "owner": "",
+   "answer": ""
+  },
+  {
+   "id": "DEC-04",
+   "agents": [
+    "AGT-06"
+   ],
+   "question": "How does this agent build on the IRAD agent already in use?",
+   "state": "open",
+   "owner": "",
+   "answer": ""
+  },
+  {
+   "id": "DEC-05",
+   "agents": [
+    "AGT-05"
+   ],
+   "question": "When, if ever, may the agent apply approved changes to the plan itself?",
+   "state": "later",
+   "owner": "",
+   "answer": "Only once the summaries are trusted. Needs a connection to the plan tool."
+  }
+ ],
+ "dependencies": [
+  {
+   "from": "AGT-05",
+   "on": "AGT-04",
+   "text": "Intake has no real replies to read until alerts are being sent."
+  },
+  {
+   "from": "AGT-06",
+   "on": "AGT-04",
+   "text": "Notes to plan is finished and tested once alerts are sending."
+  },
+  {
+   "from": "AGT-06",
+   "on": "Existing IRAD agent",
+   "text": "Build on the IRAD agent already in use instead of starting again."
+  }
+ ],
+ "milestones": [
+  {
+   "id": "MS-01",
+   "agent": "AGT-04",
+   "text": "Agent built and tested on a made-up plan",
+   "done": true
+  },
+  {
+   "id": "MS-02",
+   "agent": "AGT-04",
+   "text": "Imported into Copilot and run on a real export",
+   "done": false
+  },
+  {
+   "id": "MS-03",
+   "agent": "AGT-04",
+   "text": "Pilot with three workstreams",
+   "done": false
+  },
+  {
+   "id": "MS-04",
+   "agent": "AGT-04",
+   "text": "Daily send without a person starting it",
+   "done": false
+  },
+  {
+   "id": "MS-05",
+   "agent": "AGT-05",
+   "text": "Agent built and tested on made-up replies",
+   "done": true
+  },
+  {
+   "id": "MS-06",
+   "agent": "AGT-05",
+   "text": "Reply route chosen",
+   "done": false
+  },
+  {
+   "id": "MS-07",
+   "agent": "AGT-05",
+   "text": "Trial on the first real replies",
+   "done": false
+  },
+  {
+   "id": "MS-08",
+   "agent": "AGT-06",
+   "text": "Notes to actions skill built",
+   "done": true
+  },
+  {
+   "id": "MS-09",
+   "agent": "AGT-06",
+   "text": "Agent packaged and tested on made-up notes",
+   "done": true
+  },
+  {
+   "id": "MS-10",
+   "agent": "AGT-06",
+   "text": "Agreed how it joins the existing IRAD agent",
+   "done": false
+  }
+ ],
+ "runs": [
+  {
+   "id": "RUN-0007",
+   "agent": "AGT-04",
+   "date": "2026-12-28",
+   "result": "ok",
+   "summary": "3 workstreams, 5 overdue and 6 in progress. Messages prepared and sent by a project manager.",
+   "by": "Started by hand"
+  },
+  {
+   "id": "RUN-0008",
+   "agent": "AGT-05",
+   "date": "2026-12-28",
+   "result": "ok",
+   "summary": "6 replies read. 5 updates proposed, 1 to check first, 4 tasks with no reply.",
+   "by": "Started by hand"
+  },
+  {
+   "id": "RUN-0009",
+   "agent": "AGT-04",
+   "date": "2026-12-29",
+   "result": "warn",
+   "summary": "Export was a day old. Run went ahead after a project manager confirmed.",
+   "by": "Started by hand"
+  },
+  {
+   "id": "RUN-0010",
+   "agent": "AGT-05",
+   "date": "2026-12-29",
+   "result": "ok",
+   "summary": "4 replies read. 4 updates proposed, 0 to check first.",
+   "by": "Started by hand"
+  },
+  {
+   "id": "RUN-0011",
+   "agent": "AGT-06",
+   "date": "2026-12-29",
+   "result": "warn",
+   "summary": "Trial run on one set of notes. 4 suggestions, 1 to check first.",
+   "by": "Started by hand"
+  }
+ ]
+}

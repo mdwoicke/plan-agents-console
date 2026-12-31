@@ -1,0 +1,17 @@
+{"items": [
+ {"reply": "reply-01-priya.txt", "row": 8, "percent": 95, "note": "The last supplier records go in tomorrow.", "quote": "Row 8: 95%, the last supplier records go in tomorrow."},
+ {"reply": "reply-01-priya.txt", "row": 10, "done": true, "quote": "Row 10 is done."},
+ {"reply": "reply-01-priya.txt", "row": 11, "percent": 15, "end": "2027-01-04", "note": "The tax table arrived late.", "quote": "Row 11: 15%, new end date 4 Jan 2027 because the tax table arrived late."},
+ {"reply": "reply-01-priya.txt", "row": 9, "percent": 50, "quote": "Row 9: Set up approval limits | Omar Haddad | end 15 Dec 2026 | 50% | 1 day late"},
+ {"reply": "reply-02-omar.eml", "row": 9, "percent": 40, "end": "2026-12-22", "blocker": "Waiting for finance to confirm the limits.", "quote": "Row 9: 40%. We had to redo part of the approval limits. New end date 22 December 2026. Blocker: waiting for finance to confirm the limits."},
+ {"reply": "reply-03-mei.txt", "row": null, "task": "Clean supplier data", "percent": 80, "quote": "Clean supplier data is at 80% now."},
+ {"reply": "reply-03-mei.txt", "row": 20, "percent": 55, "quote": "Row 20: 55%."},
+ {"reply": "reply-04-jonas.txt", "row": 19, "blocker": "Still waiting for the test file from the bank.", "quote": "Row 19: blocked, we are still waiting for the test file from the bank."},
+ {"reply": "reply-04-jonas.txt", "row": 20, "percent": 45, "quote": "Row 20: 45%."},
+ {"reply": "reply-04-jonas.txt", "row": 22, "percent": 10, "quote": "Row 22: 10%, started early."},
+ {"reply": "reply-05-ravi.txt", "row": 4, "percent": 100, "quote": "Row 4: 100%, signed off this morning."},
+ {"reply": "reply-05-ravi.txt", "row": 16, "percent": 30, "quote": "Row 16: 30%, I helped Mei with the supplier clean-up."},
+ {"reply": "reply-05-ravi.txt", "row": 99, "percent": 50, "quote": "Row 99: 50%."},
+ {"reply": "reply-06-pasted.txt", "row": 5, "percent": 20, "quote": "Row 5: 20%, no change this week."},
+ {"reply": "reply-07-priya-later.txt", "row": 8, "percent": 100, "quote": "Row 8: 100%, we're finished, the last records went in this afternoon."}
+]}

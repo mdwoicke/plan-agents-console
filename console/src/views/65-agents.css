@@ -1,0 +1,28 @@
+.agents-note { margin-bottom: var(--s5); }
+.agents-nowrap { white-space: nowrap; }
+.agents-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.agents-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.agents-list { position: sticky; top: var(--s4); display: flex; flex-direction: column; gap: var(--s2); }
+.agents-pick { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); padding: var(--s3) var(--s4); text-align: left; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); transition: background var(--t-fast) var(--ease); }
+.agents-pick:hover { background: var(--hover); }
+.agents-pick b { font-size: var(--fs-sm); font-weight: 600; margin-bottom: var(--s1); }
+.agents-pick[aria-current='true'] { background: var(--teal-tint); border-color: var(--teal-line); box-shadow: inset 3px 0 0 var(--teal); }
+.agents-pick:focus-visible { box-shadow: var(--focus-ring); }
+.agents-detail { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.agents-head { display: flex; align-items: flex-start; gap: var(--s3); }
+.agents-name { flex: 1; min-width: 0; }
+.agents-purpose { max-width: 70ch; }
+.agents-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.agents-status { width: 170px; }
+.agents-kv { margin: 0; }
+.agents-flow { list-style: none; margin: 0; padding: 0; }
+.agents-flow li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s3); padding-bottom: var(--s4); }
+.agents-flow li > span:last-child { padding-top: 3px; max-width: 70ch; }
+.agents-flow li:last-child { padding-bottom: 0; }
+.agents-flow li:not(:last-child)::before { content: ''; position: absolute; left: 13.5px; top: 28px; bottom: 0; width: 1px; background: var(--line-strong); }
+.agents-step { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface-2); font-size: var(--fs-xs); }
+.agents-bools { padding-top: var(--s2); }
+.agents-out { margin: 0; padding-left: var(--s5); }
+.agents-out li + li { margin-top: var(--s1); }
+.agents-meter { flex: 0 1 260px; }
+@media (max-width: 1100px) { .agents-layout { grid-template-columns: minmax(0, 1fr); } .agents-list { position: static; } }

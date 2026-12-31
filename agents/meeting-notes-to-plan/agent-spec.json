@@ -1,0 +1,41 @@
+{
+  "agent_name": "Meeting Notes to Plan and IRAD",
+  "skill_name": "meeting-notes-to-plan",
+  "summary": "Reads meeting notes and proposes what should change in the project plan and in the IRAD log, each suggestion with the meeting it came from and the words in the notes it rests on. A project manager approves the list before anything is changed.",
+  "when_to_use": "Use this skill when someone supplies meeting notes, the project plan export and the IRAD log, and asks what should change in the plan or the log.",
+  "skill_description": "Turns meeting notes into a list of suggested changes to the project plan and the IRAD log: decisions, new risks, date changes and new tasks, each matched to a plan row or log entry or marked as new, with the meeting and the words it rests on. Use for meeting notes to plan, notes to IRAD, what changed in today's meetings.",
+  "inputs": [
+    {"name": "Meeting notes", "what": "Pages exported from OneNote, saved notes, or text pasted into the chat, each with the meeting name and date.", "required": true, "formats": ["docx", "pdf", "txt", "md", "html"]},
+    {"name": "Project plan export", "what": "The Excel or CSV export of the project plan that the suggestions are compared with.", "required": true, "formats": ["xlsx", "csv"]},
+    {"name": "IRAD log", "what": "The programme's log of issues, risks, actions and decisions. Required when IRAD suggestions are wanted.", "required": false, "formats": ["xlsx", "csv"]}
+  ],
+  "output": {
+    "format": "xlsx",
+    "called": "a workbook of suggested changes and a summary report",
+    "file_name": "notes-suggestions",
+    "title": "Meeting Notes to Plan and IRAD",
+    "subtitle": "Suggested changes for approval",
+    "meta_fields": ["Plan file", "IRAD log", "As of", "Status"],
+    "sections": [
+      {"heading": "Summary", "guidance": "Built by the script.", "block": "key_value"}
+    ]
+  },
+  "rules": [],
+  "reviewer": "A project manager",
+  "starters": [
+    {"title": "Today's meetings", "text": "Suggest plan and IRAD changes from today's meeting notes. The notes, the plan export and the IRAD log are in this folder: <paste the folder link or path>"},
+    {"title": "One meeting", "text": "Suggest plan and IRAD changes from the attached meeting notes, plan export and IRAD log."},
+    {"title": "Pasted notes", "text": "Suggest plan and IRAD changes from the attached plan export and IRAD log and these notes. Meeting name: <name>. Meeting date: <date>. Notes: <paste the notes>"},
+    {"title": "Plan only", "text": "Suggest plan changes only, with no IRAD log, from the attached meeting notes and plan export."},
+    {"title": "What do you need from me?", "text": "What do you need to suggest plan and IRAD changes from meeting notes?"}
+  ],
+  "tests": [
+    {"prompt": "Suggest plan and IRAD changes from the attached meeting notes, plan export and IRAD log. (attach the sample files)", "expect": "The agent names the files and the meetings it used, then returns the workbook and the summary, with counts of plan changes, IRAD changes, new items and items to check. It says that nothing has been changed."},
+    {"prompt": "Suggest plan and IRAD changes from my meeting notes. (attach nothing)", "expect": "The agent asks once for the notes, the plan export and the IRAD log, and produces nothing yet."},
+    {"prompt": "(attach the sample plan export and IRAD log, and paste notes that say: The process guide slips to 22 January 2027.)", "expect": "The item is on the To check sheet with row 6 among the possible matches. The agent does not pick the row itself."}
+  ],
+  "knowledge_urls": [],
+  "capabilities": ["OneDriveAndSharePoint", "CodeInterpreter"],
+  "style": {"accent": "0B5CAB", "organisation": "", "question_fill": "FFEB3B", "footer_note": "Prepared with AI assistance from the meeting notes supplied. A project manager approves each line before the plan or the IRAD log is changed."},
+  "developer": {"name": "Your organisation", "websiteUrl": "https://www.example.com", "privacyUrl": "https://www.example.com/privacy", "termsOfUseUrl": "https://www.example.com/terms"}
+}

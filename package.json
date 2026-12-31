@@ -1,0 +1,18 @@
+{
+  "name": "plan-agents-console",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three Microsoft 365 Copilot project plan agents and the console that administers them.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build": "node scripts/build-console.mjs",
+    "verify": "node scripts/verify.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "checksums": "node scripts/checksums.mjs"
+  }
+}

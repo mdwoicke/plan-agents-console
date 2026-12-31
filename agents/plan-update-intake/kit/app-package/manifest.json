@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.22/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.22",
+  "version": "1.0.0",
+  "id": "2ce9136f-c618-48de-be8e-001376b285b2",
+  "developer": {
+    "name": "Your organisation",
+    "websiteUrl": "https://www.example.com",
+    "privacyUrl": "https://www.example.com/privacy",
+    "termsOfUseUrl": "https://www.example.com/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Plan Update Intake",
+    "full": "Plan Update Intake"
+  },
+  "description": {
+    "short": "Reads the replies people send back to the daily project plan alerts and prepa...",
+    "full": "Reads the replies people send back to the daily project plan alerts and prepares the end-of-day list of proposed plan updates: the plan row, what changes, and the sender's own words. A project manager reviews the list and enters the changes in the plan."
+  },
+  "accentColor": "#0B5CAB",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "declarativeAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

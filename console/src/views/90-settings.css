@@ -1,0 +1,9 @@
+.settings-stack { display: flex; flex-direction: column; gap: var(--s5); }
+.settings-stack > .section { margin-top: 0; }
+.settings-cards { align-items: start; }
+.settings-text { max-width: 75ch; }
+.settings-nowrap { white-space: nowrap; }
+.settings-date { width: 180px; }
+.settings-act { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); }
+.settings-act + .settings-act, #settings-error + .settings-act { padding-top: var(--s3); border-top: 1px solid var(--line); }
+.settings-act > div { flex: 1 1 320px; }

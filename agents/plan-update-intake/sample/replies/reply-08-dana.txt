@@ -1,0 +1,16 @@
+From: Dana Whitfield <dana.whitfield@example.com>
+Sent: 2026-12-16 15:02
+
+From: Project management team
+Sent: Wednesday, December 16, 2026 8:05 AM
+Subject: Plan update needed: Process design, 1 overdue, 1 in progress (16 Dec 2026)
+
+Hello Process design team,
+
+These tasks in the project plan need an update as of 16 December 2026.
+
+IN PROGRESS (1). Please reply with the new percent complete and any risk to the end date.
+- Row 5: Sign off process design | Dana Whitfield | end 22 Dec 2026 | 20% | Due in 6 days
+Row 5 is now at 60%, sign-off meeting is booked.
+
+When you reply, give the row number for each task.

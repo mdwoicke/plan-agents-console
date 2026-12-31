@@ -1,0 +1,7 @@
+/* Review queue. The change cards come from 40-intake.css. */
+.review-ws { width:auto; min-width:200px; }
+.review-keys { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s1) var(--s2); font-size:var(--fs-xs); color:var(--muted); }
+.review-meter { width:260px; }
+.review-entered { display:inline-flex; align-items:center; gap:var(--s2); white-space:nowrap; }
+.review-entered input { accent-color:var(--teal); width:16px; height:16px; }
+.review-table td { overflow-wrap:break-word; }

@@ -1,0 +1,41 @@
+{
+  "agent_name": "Project Plan Alerts",
+  "skill_name": "project-plan-alerts",
+  "summary": "Reads the latest Excel export of the project plan and prepares the daily alert pack: for each workstream, the overdue and in-progress tasks and a ready-to-send message to its members. A project manager reviews the pack and sends the messages.",
+  "when_to_use": "Use this skill when someone names a folder or attaches an Excel export of a project plan and asks for plan alerts, overdue tasks, in-progress tasks, a daily reminder or update requests by workstream.",
+  "skill_description": "Builds a daily alert pack from an Excel export of a project plan: overdue and in-progress tasks by workstream, a ready-to-send message for each workstream, a send list and a summary report. Use for project plan alerts, overdue tasks, tasks in progress, daily plan reminder, chase task owners, plan update requests.",
+  "inputs": [
+    {"name": "Project plan export", "what": "The Excel export of the project plan, with task, start date, end date, percent complete and owner.", "required": true, "formats": ["xlsx", "csv"]},
+    {"name": "Team roster", "what": "The email address for each name in the plan, and the project management addresses to copy.", "required": false, "formats": ["xlsx", "csv"]},
+    {"name": "Message example", "what": "A reminder message people already respond to, used for the wording.", "required": false, "formats": ["docx", "pdf", "msg", "txt"]}
+  ],
+  "output": {
+    "format": "xlsx",
+    "called": "an alert workbook, a messages file, a send list and a summary report",
+    "file_name": "plan-alerts",
+    "title": "Project Plan Alerts",
+    "subtitle": "Daily alert pack",
+    "meta_fields": ["Plan file", "As of", "Status"],
+    "sections": [
+      {"heading": "Summary", "guidance": "Built by the script.", "block": "key_value"}
+    ]
+  },
+  "rules": [],
+  "reviewer": "A project manager",
+  "starters": [
+    {"title": "Run today's alerts", "text": "Run today's plan alerts from the latest export in this folder: <paste the folder link or path>"},
+    {"title": "Alerts from attached file", "text": "Run plan alerts from the plan export I have attached."},
+    {"title": "One workstream only", "text": "Run plan alerts for <workstream> only, from the latest export in this folder: <paste the folder link or path>"},
+    {"title": "As of another date", "text": "Run plan alerts as of <date> from the latest export in this folder: <paste the folder link or path>"},
+    {"title": "What do you need from me?", "text": "What do you need to run the project plan alerts?"}
+  ],
+  "tests": [
+    {"prompt": "Run today's plan alerts from the latest export in this folder: <folder link>", "expect": "The agent names the export it used and its saved date, states the date it ran for and the columns it used, then returns the workbook, the messages file, the send list and the summary, with counts by workstream."},
+    {"prompt": "Run plan alerts.", "expect": "The agent asks for the folder or the export and produces nothing yet."},
+    {"prompt": "(use a folder with an export but no roster)", "expect": "The agent searches for a roster, asks once, and when told to continue builds the pack with names only and says addresses are missing."}
+  ],
+  "knowledge_urls": [],
+  "capabilities": ["OneDriveAndSharePoint", "CodeInterpreter"],
+  "style": {"accent": "0B5CAB", "organisation": "", "question_fill": "FFEB3B", "footer_note": "Prepared with AI assistance from the plan export. A project manager reviews it before any message is sent."},
+  "developer": {"name": "Your organisation", "websiteUrl": "https://www.example.com", "privacyUrl": "https://www.example.com/privacy", "termsOfUseUrl": "https://www.example.com/terms"}
+}

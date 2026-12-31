@@ -1,0 +1,9 @@
+.teams-gap { margin-top: var(--s8); }
+.teams-cards { align-items: start; }
+.teams-title { flex: 1; min-width: 0; }
+.teams-nowrap { white-space: nowrap; }
+.teams-mail { overflow-wrap: anywhere; }
+.table td.teams-act { text-align: right; width: 1%; white-space: nowrap; }
+.teams-tags { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.teams-kv { margin: 0; }
+.teams-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -1,0 +1,8 @@
+From: Mei Tanaka <mei.tanaka@example.com>
+Sent: 2026-12-16 11:40
+
+Clean supplier data is at 80% now.
+Row 20: 55%.
+
+> Hello Development team,
+> - Row 16: Clean supplier data | Mei Tanaka | end 08 Dec 2026 | 60% | 8 days late

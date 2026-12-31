@@ -1,0 +1,35 @@
+[
+  {
+    "id": "AGT-04",
+    "name": "Project Plan Alerts",
+    "folder": "project-plan-alerts",
+    "skill": "project-plan-alerts",
+    "does": "Reads the plan export each day and prepares one alert message for each workstream, listing overdue and in progress tasks.",
+    "extras": [
+      { "file": "kit/email-flow-setup.md", "what": "How to build the Power Automate flow that sends the prepared messages." },
+      { "file": "kit/copilot-build-prompt.md", "what": "Prompts that have Copilot build the agent and the flow for you." },
+      { "file": "kit/copilot-build-prompt-1-agent.txt", "what": "Build prompt 1: the agent." },
+      { "file": "kit/copilot-build-prompt-2-flow.txt", "what": "Build prompt 2: the email flow." },
+      { "file": "kit/copilot-studio/copilot-studio-setup.md", "what": "The Copilot Studio route, step by step." },
+      { "file": "kit/copilot-studio/agent-instructions-studio.md", "what": "The instructions to paste when building in Copilot Studio." },
+      { "file": "kit/copilot-studio/copilot-studio-build-prompt.txt", "what": "Build prompt for Copilot Studio." },
+      { "file": "kit/copilot-studio/copilot-studio-build-steps-illustrated.html", "what": "The Copilot Studio steps with pictures." }
+    ]
+  },
+  {
+    "id": "AGT-05",
+    "name": "Plan Update Intake",
+    "folder": "plan-update-intake",
+    "skill": "plan-update-intake",
+    "does": "Reads the replies to the alerts and prepares the end of day list of proposed plan updates for a project manager to review.",
+    "extras": []
+  },
+  {
+    "id": "AGT-06",
+    "name": "Meeting Notes to Plan and IRAD",
+    "folder": "meeting-notes-to-plan",
+    "skill": "meeting-notes-to-plan",
+    "does": "Reads meeting notes and proposes changes to the project plan and the IRAD log for a project manager to approve.",
+    "extras": []
+  }
+]

@@ -1,0 +1,18 @@
+/* Screen: alerts */
+.alerts-stats { margin-bottom: var(--s8); }
+.alerts-late { border-left: 3px solid var(--red); }
+.alerts-h { margin-bottom: var(--s2); }
+.alerts-h .mono { font-size: var(--fs-sm); font-weight: 400; }
+.alerts-task { min-width: 200px; width: 40%; }
+.alerts-date { white-space: nowrap; font-size: var(--fs-xs); }
+.alerts-meter { width: 110px; }
+.alerts-to { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: var(--s2) var(--s4); align-items: baseline; }
+.alerts-people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); font-size: var(--fs-sm); }
+.alerts-people li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2); }
+.alerts-people b { font-weight: 500; }
+.alerts-people .mono { font-size: var(--fs-xs); color: var(--muted); }
+.alerts-people .missing .mono { color: var(--amber); }
+.alerts-side { font-family: var(--font-sans); font-size: var(--fs-sm); line-height: 1.5; }
+.alerts-side p { margin: 0; }
+.alerts-actions { flex-wrap: wrap; }
+.alerts-msg { white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }

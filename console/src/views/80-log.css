@@ -1,0 +1,13 @@
+.log-gap { margin-top: var(--s6); }
+.log-nowrap { white-space: nowrap; }
+.log-sum { min-width: 220px; }
+.log-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.log-result { width: 200px; }
+.log-under { margin-top: var(--s2); }
+.ch-bar.log-a { fill: var(--teal); }
+.ch-bar.log-b { fill: var(--muted); }
+.ch-bar.log-c { fill: var(--surface-2); stroke: var(--muted); stroke-width: 1.25; }
+.log-key { width: 10px; height: 10px; border-radius: 2px; border: 1px solid transparent; }
+.log-key.log-a { background: var(--teal); }
+.log-key.log-b { background: var(--muted); }
+.log-key.log-c { background: var(--surface-2); border-color: var(--muted); }

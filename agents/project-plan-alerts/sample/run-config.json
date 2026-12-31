@@ -1,0 +1,13 @@
+{
+  "plan_file": "plan-export.xlsx",
+  "plan_label": "plan-export.xlsx (made-up sample)",
+  "plan_saved": "16 Dec 2026, 07:40",
+  "as_of": "2026-12-16",
+  "workstreams": [
+    {"name": "Process design"},
+    {"name": "Configuration", "sections": ["System setup"]},
+    {"name": "Development team", "sections": ["Data conversion", "Interfaces", "Development"]}
+  ],
+  "roster_file": "team-roster.xlsx",
+  "cc": ["plan.office@example.com"]
+}

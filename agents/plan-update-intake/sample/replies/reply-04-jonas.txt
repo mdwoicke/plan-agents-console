@@ -1,0 +1,6 @@
+From: Jonas Berg <jonas.berg@example.com>
+Sent: 2026-12-16 13:05
+
+Row 19: blocked, we are still waiting for the test file from the bank.
+Row 20: 45%.
+Row 22: 10%, started early.

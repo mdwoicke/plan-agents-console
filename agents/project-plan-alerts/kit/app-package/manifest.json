@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.22/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.22",
+  "version": "1.0.0",
+  "id": "788afcc7-4f29-4e2d-a530-f18fc71881d3",
+  "developer": {
+    "name": "Your organisation",
+    "websiteUrl": "https://www.example.com",
+    "privacyUrl": "https://www.example.com/privacy",
+    "termsOfUseUrl": "https://www.example.com/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Project Plan Alerts",
+    "full": "Project Plan Alerts"
+  },
+  "description": {
+    "short": "Reads the latest Excel export of the project plan and prepares the daily aler...",
+    "full": "Reads the latest Excel export of the project plan and prepares the daily alert pack: for each workstream, the overdue and in-progress tasks and a ready-to-send message to its members. A project manager reviews the pack and sends the messages."
+  },
+  "accentColor": "#0B5CAB",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "declarativeAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Agent Admin Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
+<script>(function(){try{var t=localStorage.getItem('agentconsole.theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<style>
+/*__THEME__*/
+/* ===== Console additions (built only from theme tokens) ===== */
+.rel { position:relative; }
+.grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s4); }
+.grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s4); }
+@media (max-width:1100px) { .grid3 { grid-template-columns:1fr; } .grid2 { grid-template-columns:1fr; } }
+.kv { display:grid; grid-template-columns:150px minmax(0,1fr); gap:var(--s2) var(--s4); font-size:var(--fs-sm); }
+.kv dt { color:var(--muted); } .kv dd { margin:0; }
+.sample-flag { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 var(--s2); border:1px dashed var(--line-strong); border-radius:var(--radius); font:11px var(--font-mono); color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+.toasts { position:fixed; right:var(--s5); bottom:84px; z-index:60; display:flex; flex-direction:column; gap:var(--s2); max-width:380px; }
+.quote { font-family:var(--font-serif); font-style:normal; border-left:2px solid var(--line-strong); padding-left:var(--s3); color:var(--ink); }
+.gate[hidden], .side[hidden] { display:none; }
+.clickable { cursor:pointer; }
+.switch { display:inline-flex; align-items:center; gap:var(--s2); font-size:var(--fs-sm); }
+.switch input { accent-color:var(--teal); width:16px; height:16px; }
+@media print { .rail, .topbar, .gate, .side, .toasts { display:none !important; } .app { display:block; height:auto; } .work-scroll { overflow:visible; } body, .work { background:#fff; } }
+/*__VIEWCSS__*/
+</style>
+</head>
+<body>
+<div class="app no-side" id="app">
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="logo">A</span><b>Agent Console</b></a>
+    <span class="id" id="crumb-programme"></span><b id="crumb-scope"></b>
+    <span class="muted">/</span>
+    <div class="page-title"><span class="num muted small" id="crumb-n"></span><b id="crumb-title"></b></div>
+    <span class="spacer"></span>
+    <span class="sample-flag" title="Tasks, people on tasks, replies, meetings and runs are made-up samples.">Sample data</span>
+    <button class="attn" type="button" id="attn" hidden></button>
+    <button class="btn icon ghost" type="button" id="theme-toggle" aria-label="Switch light or dark">&#9788;</button>
+    <span class="avatar" title="Project management team">PM</span>
+  </header>
+  <nav class="rail" id="rail" aria-label="Main"></nav>
+  <main class="work">
+    <div class="work-scroll" id="work-scroll"><div class="work-inner" id="view"></div></div>
+    <div class="gate" id="gate" hidden></div>
+  </main>
+  <aside class="side" id="side" hidden>
+    <div class="side-head"><div class="t"><b id="side-title"></b><span id="side-sub"></span></div><button class="btn icon ghost sm" type="button" id="side-close" aria-label="Close panel">&rsaquo;</button></div>
+    <div class="side-body" id="side-body"></div>
+  </aside>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="overlay"></div>
+<script>
+window.__DATA__ = /*__DATA__*/null;
+</script>
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__VIEWS__*/
+</script>
+<script>Con.start();</script>
+</body>
+</html>

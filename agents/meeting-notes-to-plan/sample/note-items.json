@@ -1,0 +1,18 @@
+{"items": [
+ {"note": "design-review.txt", "kind": "date change", "row": 5, "end": "2027-01-08", "quote": "Row 5 will now end on 8 January 2027, because two reviewers are away."},
+ {"note": "design-review.txt", "kind": "decision", "what": "Supplier invoices over the approval limit go to two approvers", "quote": "Decision: supplier invoices over the approval limit go to two approvers."},
+ {"note": "design-review.txt", "kind": "date change", "task": "process guide", "end": "2027-01-22", "quote": "The process guide slips to 22 January 2027."},
+ {"note": "design-review.txt", "kind": "decision", "irad": "D-02", "what": "The single invoice mailbox is agreed", "status": "Closed", "quote": "D-02 is closed. The single invoice mailbox is agreed."},
+ {"note": "system-setup.md", "kind": "date change", "task": "Set up tax codes", "end": "2027-01-06", "quote": "Set up tax codes moves from 30 December 2026 to 6 January 2027."},
+ {"note": "system-setup.md", "kind": "date change", "row": 12, "start": "2027-01-04", "quote": "Row 12 might start on 4 January 2027 if the access requests clear."},
+ {"note": "system-setup.md", "kind": "risk", "what": "The training room booking system goes offline in February, so classes could lose their rooms", "quote": "New risk: the training room booking system goes offline in February, so classes could lose their rooms."},
+ {"note": "system-setup.md", "kind": "risk", "irad": "R-03", "what": "R-03 is now with Omar Haddad", "owner": "Omar Haddad", "quote": "R-03 is now with Omar Haddad."},
+ {"note": "system-setup.md", "kind": "new task", "what": "Archive old scanned invoices", "owner": "Tomas Reyes", "end": "2027-01-29", "quote": "Add a task to archive old scanned invoices. Tomas Reyes will do it by 29 January 2027."},
+ {"note": "interfaces-testing.docx", "kind": "risk", "what": "The bank test file is late again", "quote": "The bank test file is late again. This is the same worry as last month."},
+ {"note": "interfaces-testing.docx", "kind": "date change", "task": "Build bank payment interface", "end": "2027-01-12", "quote": "Build bank payment interface now ends on 12 January 2027."},
+ {"note": "interfaces-testing.docx", "kind": "date change", "row": 24, "end": "2027-01-10", "quote": "Row 24 now ends on 10 January 2027, so the test cases cover the reject file."},
+ {"note": "interfaces-testing.docx", "kind": "date change", "irad": "I-01", "date": "2027-01-15", "quote": "I-01 target date moves to 15 January 2027"},
+ {"note": "interfaces-testing.docx", "kind": "date change", "row": 5, "end": "2027-01-11", "quote": "Row 5 ends on 11 January 2027 after the reviewers return"},
+ {"note": "interfaces-testing.docx", "kind": "new task", "what": "Dry run of month end posting", "quote": "Sofia asked for a dry run of month end posting. No owner yet."},
+ {"note": "interfaces-testing.docx", "kind": "decision", "what": "Go live moves to the spring", "quote": "We agreed to move the go live date to the spring."}
+]}

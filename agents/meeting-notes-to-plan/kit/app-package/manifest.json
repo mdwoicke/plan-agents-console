@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.22/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.22",
+  "version": "1.0.0",
+  "id": "eee77deb-f0f8-4b25-b974-ce71bd85684f",
+  "developer": {
+    "name": "Your organisation",
+    "websiteUrl": "https://www.example.com",
+    "privacyUrl": "https://www.example.com/privacy",
+    "termsOfUseUrl": "https://www.example.com/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Meeting Notes to Plan and IRAD",
+    "full": "Meeting Notes to Plan and IRAD"
+  },
+  "description": {
+    "short": "Suggests plan and IRAD log changes from meeting notes, for approval.",
+    "full": "Reads meeting notes and proposes what should change in the project plan and in the IRAD log, each suggestion with the meeting it came from and the words in the notes it rests on. A project manager approves the list before anything is changed."
+  },
+  "accentColor": "#0B5CAB",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "declarativeAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

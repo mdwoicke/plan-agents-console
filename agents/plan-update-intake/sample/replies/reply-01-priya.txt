@@ -1,0 +1,26 @@
+From: Priya Nair <priya.nair@example.com>
+Sent: 2026-12-16 10:12
+Subject: RE: Plan update needed: Configuration, 2 overdue, 3 in progress (16 Dec 2026)
+
+Hi,
+
+Row 8: 95%, the last supplier records go in tomorrow.
+Row 10 is done.
+Row 11: 15%, new end date 4 Jan 2027 because the tax table arrived late.
+
+Thanks,
+Priya
+
+From: Project management team
+Sent: Wednesday, December 16, 2026 8:05 AM
+Subject: Plan update needed: Configuration, 2 overdue, 3 in progress (16 Dec 2026)
+
+Hello Configuration team,
+
+These tasks in the project plan need an update as of 16 December 2026.
+
+OVERDUE (2). Please reply today with where each task stands and any blocker.
+- Row 8: Set up supplier records | Priya Nair | end 04 Dec 2026 | 90% | 12 days late
+- Row 9: Set up approval limits | Omar Haddad | end 15 Dec 2026 | 50% | 1 day late
+
+When you reply, give the row number for each task, for example: Row 123: 75%, end date at risk because of a late delivery.

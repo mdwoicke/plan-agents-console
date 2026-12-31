@@ -1,0 +1,30 @@
+/* Dashboard additions. Tokens only. */
+.overview-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* keeps the hidden text inside the scrolling area */
+.overview-chart, .overview-cond { position: relative; }
+
+.overview-n-overdue .v { color: var(--red); }
+.overview-n-inprogress .v { color: var(--teal); }
+.overview-n-complete .v { color: var(--green); }
+.overview-seg-overdue { background: var(--red); }
+.overview-seg-inprogress { background: var(--teal); }
+.overview-seg-notdue { background: var(--surface-2); }
+.overview-seg-complete { background: var(--green); }
+
+.overview-onoff { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--muted); }
+.overview-foot { margin-top: auto; padding-top: var(--s2); display: flex; flex-direction: column; gap: var(--s2); align-items: flex-start; }
+.overview-meter { width: 100%; }
+.overview-caps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s1); }
+.overview-date { min-width: 7.5em; }
+
+.overview-chart svg { max-width: 640px; }
+.overview-ch-name { fill: var(--ink); font-family: var(--font-mono); font-size: 11px; }
+.overview-swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.overview-bar-overdue, .overview-bar-unmatched { fill: var(--red); background: var(--red); }
+.overview-bar-inprogress { fill: var(--teal); background: var(--teal); }
+.overview-bar-pending { fill: var(--amber); background: var(--amber); }
+/* "Check first" is also amber, so it is drawn as an outline to tell the two apart */
+rect.overview-bar-check { fill: var(--amber-tint); stroke: var(--amber); stroke-width: 1; }
+.overview-swatch.overview-bar-check { background: var(--amber-tint); border: 1px solid var(--amber); }
+.overview-bar-approved { fill: var(--green); background: var(--green); }
+.overview-bar-rejected { fill: var(--line-strong); background: var(--line-strong); }
