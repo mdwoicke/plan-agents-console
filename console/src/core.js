@@ -143,6 +143,7 @@
   /* ---------- navigation ---------- */
   var NAV = [
     { id: 'overview', n: '\u2302', label: 'Dashboard' },
+    { id: 'pipeline', n: 'P', label: 'Agent pipeline', count: function () { var p = Con.state.pipeline; return p ? p.items.filter(function (i) { return i.stage === 'completed' && !i.shipped; }).length : 0; } },
     { group: 'Daily loop' },
     { id: 'plan', n: '1', label: 'Plan export', count: function () { return Con.state.plan.rows.length; }, mark: function () { return 'done'; } },
     { id: 'alerts', n: '2', label: 'Alerts', count: function () { var a4 = Con.agent('AGT-04'); var t = Con.engine.totals(null, !a4 || !a4.settings || a4.settings.pilotOnly !== false); return t.overdue + t.inprogress; }, mark: function () { return Con.state.alerts.lastPrepared === Con.state.meta.runDate ? 'done' : 'waiting'; } },

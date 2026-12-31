@@ -10,7 +10,7 @@ test('the console builds into one self-contained page', () => {
     assert.ok(!page.includes(marker), 'marker left in the page: ' + marker);
   }
   assert.equal((page.match(/<script/gi) || []).length, (page.match(/<\/script>/gi) || []).length, 'script tags are balanced');
-  assert.equal(r.screens, 11);
+  assert.equal(r.screens, 12);
   assert.equal(r.agents, 3);
 });
 

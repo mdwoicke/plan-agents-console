@@ -17,7 +17,7 @@ A local console for the three project plan agents: AGT-04 Project Plan Alerts, A
 - Alert rules: `Con.engine.bucket(row, runDate)`, `.byWorkstream(runDate, pilotOnly)`, `.totals(runDate, pilotOnly)`, `.message(w, runDate)`. Run date is `Con.state.meta.runDate`.
 - Proposals: `Con.proposals({source, state, ws})`, `Con.OPEN_STATES`, `Con.openCount(source)`, `Con.decide(id, 'approved'|'rejected'|<open state>, note)`, `Con.acceptedCsv()`.
 - Runs: `Con.logRun(agentId, 'ok'|'warn'|'fail', summary, by)`.
-- Navigation: `Con.go(id, params)`, `Con.params()`. Screen ids: overview, plan, alerts, intake, notes, review, agents, teams, readiness, log, settings.
+- Navigation: `Con.go(id, params)`, `Con.params()`. Screen ids: overview, pipeline (every agent and request by stage; data in `state.pipeline`, roles only), plan, alerts, intake, notes, review, agents, teams, readiness, log, settings.
 - Furniture: `Con.pageHead({eyebrow,title,lede,actionsHtml})`, `Con.setGate({tone,title,sub,actionsHtml})` (bottom bar, call inside render; cleared on every render), `Con.openSide({title,sub,html})` / `Con.closeSide()` (right panel for detail and source text), `Con.toast(msg,tone)`, `Con.dialog({...})`, `Con.copy(text)`, `Con.download(name,text,mime)`.
 
 ## Look
